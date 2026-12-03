@@ -1,33 +1,69 @@
 import { expect, test } from "vite-plus/test";
 import { BODIES, HATS, OUTFITS, renderDuckSvg } from "../src/index.ts";
 
-test("renders every combination as one svg", () => {
+const plain = { body: "white", hat: "none", outfit: "none" } as const;
+
+test.each(["sticker", "soft"] as const)("renders every combination in %s as one svg", (style) => {
   for (const body of BODIES) {
     for (const hat of HATS) {
       for (const outfit of OUTFITS) {
-        const svg = renderDuckSvg({ body, hat, outfit });
+        const svg = renderDuckSvg({ body, hat, outfit }, { style });
         expect(svg.startsWith("<svg")).toBe(true);
         expect(svg.endsWith("</svg>")).toBe(true);
         expect(svg).not.toContain("undefined");
+        for (const part of ["tail", "feet", "body", "wing", "face", "beak"]) {
+          expect(svg).toContain(`data-part="${part}"`);
+        }
+        expect(svg.includes('data-part="hat"')).toBe(hat !== "none");
+        expect(svg.includes('data-part="outfit"')).toBe(outfit !== "none");
       }
     }
   }
 });
 
-test("is deterministic", () => {
+test("defaults to a deterministic paper sticker", () => {
   const def = { body: "mallard", hat: "beanie", outfit: "scarf" } as const;
-  expect(renderDuckSvg(def)).toBe(renderDuckSvg(def));
+  const svg = renderDuckSvg(def);
+  expect(svg).toBe(renderDuckSvg(def, { style: "sticker" }));
+  expect(svg).toContain('data-part="sticker"');
+  expect(svg).not.toContain("Gradient");
 });
 
-test("sticker and shadow can be turned off", () => {
-  const def = { body: "white", hat: "none", outfit: "none" } as const;
-  const bare = renderDuckSvg(def, { sticker: false, shadow: false });
+test("soft renders are self-contained and repeated ducks use distinct gradient IDs", () => {
+  const options = { style: "soft", idPrefix: "repeated duck" } as const;
+  const first = renderDuckSvg(plain, options);
+  const second = renderDuckSvg(plain, options);
+  expect(first).toContain("<radialGradient");
+  expect(first).toContain("<linearGradient");
+  expect(first).not.toContain('data-part="sticker"');
+  const allIds = new Set<string>();
+  for (const svg of [first, second]) {
+    const ownIds = Array.from(svg.matchAll(/\bid="([^"]+)"/g), ([, id]) => id);
+    for (const id of ownIds) {
+      expect(id).toMatch(/^dv-repeated-duck-/);
+      expect(allIds.has(id)).toBe(false);
+      allIds.add(id);
+    }
+    for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g)) {
+      expect(ownIds).toContain(id);
+    }
+  }
+});
+
+test.each(["sticker", "soft"] as const)("border and shadow can be toggled in %s", (style) => {
+  const bare = renderDuckSvg(plain, { style, sticker: false, shadow: false });
   expect(bare).not.toContain('data-part="sticker"');
-  expect(bare).not.toContain("<ellipse");
-  expect(renderDuckSvg(def)).toContain('data-part="sticker"');
+  expect(bare).not.toContain('data-part="shadow"');
+  const framed = renderDuckSvg(plain, { style, sticker: true, shadow: true });
+  expect(framed).toContain('data-part="sticker"');
+  expect(framed).toContain('data-part="shadow"');
 });
 
-test("custom colours reach the output", () => {
-  const svg = renderDuckSvg({ body: "white", hat: "bucket", outfit: "none", hatColor: "#123456" });
+test.each(["sticker", "soft"] as const)("custom colours reach %s output", (style) => {
+  const svg = renderDuckSvg(
+    { body: "white", hat: "bucket", outfit: "scarf", hatColor: "#123456", outfitColor: "#654321" },
+    { style },
+  );
   expect(svg).toContain("#123456");
+  expect(svg).toContain("#654321");
 });

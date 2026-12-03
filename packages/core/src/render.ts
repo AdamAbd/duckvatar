@@ -1,91 +1,114 @@
-import { BODY_PATH, BORDER, NECK, OUTLINE, buildParts, resolvePalette } from "./parts.ts";
-import type { Part } from "./parts.ts";
-import type { DuckDefinition, Palette, Shape } from "./types.ts";
+import { BORDER, OUTLINE, buildArt } from "./parts.ts";
+import type { DuckStyle, Part } from "./parts.ts";
+import type { DuckDefinition } from "./types.ts";
 
 export interface RenderOptions {
   /** Rendered width in pixels. Height follows the duck box. Defaults to 220. */
   size?: number;
-  /** Draw the white die-cut border. Defaults to true. */
+  /** Flat paper sticker or softly lit 3D duck. Defaults to "sticker". */
+  style?: DuckStyle;
+  /** Draw the white die-cut border. Defaults to true for sticker style. */
   sticker?: boolean;
   /** Draw the floor shadow. Defaults to true. */
   shadow?: boolean;
-  /** Prefix for ids inside the SVG. Defaults to "duck". */
+  /** Label for generated SVG IDs. A unique suffix is added per render. */
   idPrefix?: string;
 }
 
-const LINE = 5;
-const STICKER = 7;
-const VIEW = { x: -10, y: -28, w: 220, h: 276 };
+type Shape = Part["shapes"][number];
+type Gradient = Exclude<NonNullable<Shape["fill"]>[1], string>;
 
-function hash(text: string): string {
-  let h = 2_166_136_261;
-  for (let i = 0; i < text.length; i++) {
-    h = Math.imul(h ^ text.charCodeAt(i), 16_777_619);
+const LINE = 4.6;
+const STICKER = 6.5;
+const VIEW = { x: -4, y: -6, w: 207, h: 254 };
+let nextSvgId = 0;
+
+function attribute(value: string): string {
+  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;");
+}
+
+function gradient(id: string, { stops, offsets, radial, fade }: Gradient): string {
+  const colors = stops
+    .map((color, i) => {
+      const offset = offsets?.[i] ?? (i * 100) / (stops.length - 1);
+      const opacity = fade && i === stops.length - 1 ? ' stop-opacity="0"' : "";
+      return `<stop offset="${offset}%" stop-color="${attribute(color)}"${opacity}/>`;
+    })
+    .join("");
+
+  if (radial) {
+    const [x, y, radius] = radial;
+    return `<radialGradient id="${id}" cx="${x}%" cy="${y}%" r="${radius}%">${colors}</radialGradient>`;
   }
-  return (h >>> 0).toString(36);
+  return `<linearGradient id="${id}" x2="28%" y2="100%">${colors}</linearGradient>`;
 }
 
-function partTransform(part: Part): string {
-  if (!part.scale) {
-    return "";
+function paint(shape: Shape, soft: boolean, registerGradient: (value: Gradient) => string): string {
+  const { d, fill, ink } = shape;
+  const color = fill?.[soft ? 1 : 0];
+  const value = typeof color === "object" ? registerGradient(color) : attribute(color ?? "none");
+  if (ink === "seam") {
+    return `<path d="${d}" fill="none" stroke="${value}" stroke-width="${soft ? 1.6 : 2}" stroke-opacity="${soft ? 0.48 : 0.85}"/>`;
   }
-  const { x, y } = NECK;
-  return ` transform="translate(${x} ${y}) scale(${part.scale}) translate(${-x} ${-y})"`;
+  if (ink === "detail") {
+    const stroke = soft
+      ? ' stroke="#805338" stroke-width="1.4" stroke-opacity="0.34"'
+      : ` stroke="${OUTLINE}" stroke-width="2.2"`;
+    return `<path d="${d}" fill="none"${stroke}/>`;
+  }
+  const stroke = !soft && ink === "outline" ? ` stroke="${OUTLINE}" stroke-width="${LINE}"` : "";
+  return `<path d="${d}" fill="${value}"${stroke}/>`;
 }
 
-function paint(shape: Shape, palette: Palette, clipId: string, scale: number): string {
-  const fill = shape.fill ? palette[shape.fill] : "none";
-  const width = (shape.width ?? LINE) / scale;
-  const stroke = shape.outline === false ? "" : ` stroke="${OUTLINE}" stroke-width="${width}"`;
-  const transform = shape.transform ? ` transform="${shape.transform}"` : "";
-  const path = `<path d="${shape.d}" fill="${fill}"${stroke}${transform}/>`;
-  // The clip sits on a wrapper so a shape's own transform does not move it.
-  return shape.clip ? `<g clip-path="url(#${clipId})">${path}</g>` : path;
-}
-
-/** The part's silhouette, fattened in white, to sit behind the whole duck. */
-function backing(part: Part): string {
-  const scale = part.scale ?? 1;
-  const paths = part.shapes
-    .filter((shape) => shape.fill && !shape.clip)
+function backing(parts: ReadonlyArray<Part>, soft: boolean): string {
+  const paths = parts
+    .flatMap((part) => part.shapes.filter((shape) => shape.edge))
     .map((shape) => `<path d="${shape.d}"/>`)
     .join("");
-  if (!paths) {
-    return "";
-  }
-  const width = (LINE + STICKER * 2) / scale;
-  return `<g stroke-width="${width}"${partTransform(part)}>${paths}</g>`;
+  const width = (soft ? 0 : LINE) + STICKER * 2;
+  return `<g data-part="sticker" fill="${BORDER}" stroke="${BORDER}" stroke-width="${width}">${paths}</g>`;
 }
 
 /** Render a duck as a standalone SVG string. */
 export function renderDuckSvg(def: DuckDefinition, options: RenderOptions = {}): string {
-  const { size = 220, sticker = true, shadow = true } = options;
-  const palette = resolvePalette(def);
-  const parts = buildParts(def).filter((part) => part.shapes.length > 0);
-  const clipId = `${options.idPrefix ?? "duck"}-${hash(JSON.stringify(def))}-body`;
+  const { size = 220, style = "sticker", sticker = style === "sticker", shadow = true } = options;
+  const soft = style === "soft";
+  const parts = buildArt(def, style).filter((part) => part.shapes.length > 0);
   const height = Math.round((size * VIEW.h) / VIEW.w);
+  const label = (options.idPrefix ?? "duck").replaceAll(/[^a-z\d_-]/gi, "-");
+  const namespace = soft ? `dv-${label}-${++nextSvgId}` : "";
+  const gradients = new Map<Gradient, string>();
 
-  const out: Array<string> = [
+  function registerGradient(value: Gradient): string {
+    let id = gradients.get(value);
+    if (!id) {
+      id = `${namespace}-${gradients.size + 1}`;
+      gradients.set(value, id);
+    }
+    return `url(#${id})`;
+  }
+
+  const floorColor =
+    soft && shadow
+      ? registerGradient({ stops: ["#68454b", "#68454b"], radial: [50, 50, 50], fade: true })
+      : OUTLINE;
+  const floor = shadow
+    ? `<ellipse data-part="shadow" cx="99" cy="231" rx="${soft ? 78 : 69}" ry="${soft ? 13 : 8}" fill="${floorColor}" opacity="${soft ? 0.34 : 0.18}"/>`
+    : "";
+  const groups = parts
+    .map((part) => {
+      const shapes = part.shapes.map((shape) => paint(shape, soft, registerGradient)).join("");
+      return `<g data-part="${part.id}">${shapes}</g>`;
+    })
+    .join("");
+  const defs = Array.from(gradients, ([value, id]) => gradient(id, value)).join("");
+
+  return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}" width="${size}" height="${height}" stroke-linejoin="round" stroke-linecap="round">`,
-    `<defs><clipPath id="${clipId}"><path d="${BODY_PATH}"/></clipPath></defs>`,
-  ];
-
-  if (shadow) {
-    out.push(`<ellipse cx="96" cy="232" rx="66" ry="10" fill="${OUTLINE}" opacity="0.22"/>`);
-  }
-
-  if (sticker) {
-    out.push(
-      `<g data-part="sticker" fill="${BORDER}" stroke="${BORDER}">${parts.map(backing).join("")}</g>`,
-    );
-  }
-
-  for (const part of parts) {
-    const scale = part.scale ?? 1;
-    const shapes = part.shapes.map((shape) => paint(shape, palette, clipId, scale)).join("");
-    out.push(`<g data-part="${part.id}"${partTransform(part)}>${shapes}</g>`);
-  }
-
-  out.push("</svg>");
-  return out.join("");
+    defs ? `<defs>${defs}</defs>` : "",
+    floor,
+    sticker ? backing(parts, soft) : "",
+    groups,
+    "</svg>",
+  ].join("");
 }

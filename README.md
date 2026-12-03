@@ -1,6 +1,6 @@
 # duckvatar
 
-Duck avatars in a paper-sticker style: flat colour, thick dark outline, white die-cut border.
+Duck avatars in two styles: outlined paper stickers and soft 3D illustrations.
 Each duck is a small JSON definition rendered to SVG. Agent states (idle, thinking, working,
 waiting, blocked, done) are planned on top of the same rig.
 
@@ -16,8 +16,13 @@ The style is still being explored, so the definition format will change.
 ```ts
 import { renderDuckSvg } from "duckvatar";
 
-const svg = renderDuckSvg({ body: "mallard", hat: "beanie", outfit: "scarf" }, { size: 160 });
+const svg = renderDuckSvg(
+  { body: "mallard", hat: "beanie", outfit: "scarf" },
+  { size: 160, style: "soft" },
+);
 ```
+
+`style` defaults to `"sticker"`.
 
 ## Development
 

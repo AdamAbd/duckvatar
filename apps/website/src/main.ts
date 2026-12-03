@@ -1,6 +1,9 @@
 import "./style.css";
 import { BODIES, HATS, OUTFITS, renderDuckSvg } from "duckvatar";
-import type { DuckDefinition } from "duckvatar";
+import type { DuckDefinition, RenderOptions } from "duckvatar";
+
+const STYLES = ["sticker", "soft"] as const;
+let style: NonNullable<RenderOptions["style"]> = "sticker";
 
 const def: DuckDefinition = {
   body: "white",
@@ -26,9 +29,9 @@ const stage = app.querySelector<HTMLDivElement>("#stage")!;
 const controls = app.querySelector<HTMLFormElement>("#controls")!;
 const grid = app.querySelector<HTMLDivElement>("#grid")!;
 
-function select(key: "body" | "hat" | "outfit", options: ReadonlyArray<string>): string {
+function select(key: string, options: ReadonlyArray<string>, selected: string): string {
   const items = options
-    .map((o) => `<option value="${o}"${def[key] === o ? " selected" : ""}>${o}</option>`)
+    .map((o) => `<option value="${o}"${selected === o ? " selected" : ""}>${o}</option>`)
     .join("");
   return `<label>${key}<select name="${key}">${items}</select></label>`;
 }
@@ -38,20 +41,21 @@ function color(key: "hatColor" | "outfitColor"): string {
 }
 
 controls.innerHTML = [
-  select("body", BODIES),
-  select("hat", HATS),
-  select("outfit", OUTFITS),
+  select("style", STYLES, style),
+  select("body", BODIES, def.body),
+  select("hat", HATS, def.hat),
+  select("outfit", OUTFITS, def.outfit),
   color("hatColor"),
   color("outfitColor"),
 ].join("");
 
 function draw(): void {
-  stage.innerHTML = renderDuckSvg(def, { size: 320 });
+  stage.innerHTML = renderDuckSvg(def, { size: 320, style });
   const cells: Array<string> = [];
   for (const body of BODIES) {
     for (const hat of HATS) {
       for (const outfit of OUTFITS) {
-        cells.push(renderDuckSvg({ ...def, body, hat, outfit }, { size: 140 }));
+        cells.push(renderDuckSvg({ ...def, body, hat, outfit }, { size: 140, style }));
       }
     }
   }
@@ -68,6 +72,7 @@ function text(value: unknown, fallback: string | undefined): string | undefined 
 
 controls.addEventListener("input", () => {
   const data = new FormData(controls);
+  style = pick(STYLES, data.get("style"), style);
   def.body = pick(BODIES, data.get("body"), def.body);
   def.hat = pick(HATS, data.get("hat"), def.hat);
   def.outfit = pick(OUTFITS, data.get("outfit"), def.outfit);

@@ -25,19 +25,46 @@ const ducks: Array<[string, DuckDefinition]> = [
   ],
 ];
 
-const cells = ducks
-  .map(
-    ([label, def]) =>
-      `<figure>${renderDuckSvg(def, { size: 190 })}<figcaption>${label}</figcaption></figure>`,
-  )
+const styles = [
+  { style: "sticker", title: "Paper sticker" },
+  { style: "soft", title: "Soft 3D" },
+] as const;
+
+const sections = styles
+  .map(({ style, title }) => {
+    const cells = ducks
+      .map(
+        ([label, def]) =>
+          `<figure>${renderDuckSvg(def, { size: 160, style })}<figcaption>${label}</figcaption></figure>`,
+      )
+      .join("");
+    return `<section class="${style}"><h2>${title}</h2><div class="ducks">${cells}</div></section>`;
+  })
   .join("");
 
-const html = `<!doctype html><html><body><style>
-.stage{background:#f3cfd6;background-image:linear-gradient(#e9bfc9 2px,transparent 2px),linear-gradient(90deg,#e9bfc9 2px,transparent 2px);background-size:64px 64px;border-radius:12px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stage figure{margin:0;display:flex;flex-direction:column;align-items:center}
-.stage svg{max-width:100%;height:auto}
-.stage figcaption{font:600 13px system-ui;color:#3b2640;margin-top:2px}
-</style><div class="stage">${cells}</div></body></html>`;
+const html = `<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duckvatar style sheet</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#fbf6ee;color:#41323b;font-family:system-ui,sans-serif}
+main {max-width:1200px;margin:auto;padding:34px 32px 38px}
+h1 {margin:0 0 22px;font-family:Georgia,serif;font-size:46px;font-weight:normal;letter-spacing:-1.6px}
+h2 {margin:0 0 14px;font-size:19px;letter-spacing:-.25px}
+.deck {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+section {border-radius:24px;padding:22px 18px 18px}
+.sticker {background:#ecd1d5}
+.soft {background:#d8e7dc}
+.ducks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px}
+figure {display:grid;grid-template-rows:auto 37px;justify-items:center;align-items:start;margin:0;text-align:center}
+figure svg {display:block;max-width:100%;height:auto}
+figcaption {max-width:145px;line-height:1.25;font-size:12px;font-weight:600}
+@media(max-width:830px) {
+  main {padding:24px 16px}
+  .deck {grid-template-columns:minmax(0,1fr)}
+}
+</style>
+<main><h1>Duckvatar</h1><div class="deck">${sections}</div></main></html>`;
 
 const out = process.argv[2];
 if (!out) {
