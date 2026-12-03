@@ -162,24 +162,53 @@ function plumage(body: BodyId, soft: boolean): Part {
   return { id: "body", shapes };
 }
 
-function face(soft: boolean): Part {
-  const shapes: Array<Shape> = [
+function eyes(soft: boolean): Array<Part> {
+  const reflected: PaintPair = ["#b18162", "#997658"];
+  return [
+    {
+      id: "eye-near",
+      shapes: [
+        { d: ellipse(107, 104, 9.7, 12.7), fill: EYES },
+        { d: ellipse(104.1, 99.8, 3.25, 3.75), fill: WHITE },
+        ...(soft ? [{ d: ellipse(111, 110, 1.5, 1.8), fill: reflected }] : []),
+      ],
+    },
+    {
+      id: "eye-far",
+      shapes: [
+        { d: ellipse(150, 97.9, 7.7, 9.4), fill: EYES },
+        { d: ellipse(147.6, 94.7, 2.7, 3), fill: WHITE },
+        ...(soft ? [{ d: ellipse(152.5, 102.6, 1.3, 1.5), fill: reflected }] : []),
+      ],
+    },
+    {
+      id: "sleepy-eyes",
+      shapes: [
+        {
+          d: "M96 103Q105 106 117 101Q118 112 109 114Q100 116 96 103ZM142 98Q150 100 158 96Q157 105 151 107Q145 107 142 98Z",
+          fill: EYES,
+        },
+      ],
+    },
+    {
+      id: "happy-eyes",
+      shapes: [
+        {
+          d: "M96 107Q100 91 109 93Q117 95 118 105Q118 109 114 107Q106 97 100 108Q97 111 96 107ZM141 101Q143 89 150 89Q155 89 158 97Q160 101 156 101Q150 93 145 102Q142 105 141 101Z",
+          fill: EYES,
+        },
+      ],
+    },
+  ];
+}
+
+const FACE: Part = {
+  id: "face",
+  shapes: [
     { d: ellipse(86, 122, 12, 7.5), fill: BLUSH },
     { d: ellipse(168, 109, 4.1, 3.2), fill: BLUSH },
-    { d: ellipse(107, 104, 9.7, 12.7), fill: EYES },
-    { d: ellipse(150, 97.9, 7.7, 9.4), fill: EYES },
-    { d: ellipse(104.1, 99.8, 3.25, 3.75), fill: WHITE },
-    { d: ellipse(147.6, 94.7, 2.7, 3), fill: WHITE },
-  ];
-  if (soft) {
-    const reflected: PaintPair = ["#b18162", "#997658"];
-    shapes.push(
-      { d: ellipse(111, 110, 1.5, 1.8), fill: reflected },
-      { d: ellipse(152.5, 102.6, 1.3, 1.5), fill: reflected },
-    );
-  }
-  return { id: "face", shapes };
-}
+  ],
+};
 
 const BEAK: Part = {
   id: "beak",
@@ -215,25 +244,25 @@ function hats(color: string): Record<HatId, ReadonlyArray<Shape>> {
         "#fff1d8",
         radial(["#fffae8", "#ebd3b0", "#ac866e"]),
       ]),
-      silhouette("M42 76C42 49 56 30 82 25C115 18 149 32 160 61L161 74Z", fabric),
+      silhouette("M42 77C44 48 58 30 84 25C119 18 152 32 169 62L176 78Z", fabric),
       {
-        d: "M61 58C64 47 70 39 78 35M87 55C89 46 93 38 98 33M116 53C115 46 113 40 111 36",
+        d: "M61 59C64 47 71 39 79 35M88 55C91 45 96 37 101 33M119 53C118 46 116 40 113 36",
         ink: "seam",
         fill: stitchColor,
       },
       silhouette(
-        "M37 73C53 62 79 55 102 55C124 54 147 57 163 64C170 67 174 78 170 84C167 88 164 89 159 87C143 81 126 78 104 79C80 80 60 84 44 94C35 100 29 80 37 73Z",
+        "M38 75C53 62 80 55 107 55C133 54 154 58 168 65C176 70 182 78 182 85C182 91 178 94 173 92C155 83 133 78 107 79C81 80 59 85 43 96C34 102 29 83 38 75Z",
         cuff,
       ),
       {
-        d: "M48 76L51 83M62 70L64 77M77 66L78 73M93 63L94 70M109 62V69M125 63V70M141 66L140 73M155 70L154 77",
+        d: "M46 79L49 86M60 72L63 79M76 67L78 74M92 64L93 71M108 62V69M124 63V70M140 65L139 72M155 69L153 76M168 75L166 82",
         ink: "seam",
         fill: cuffStitch,
       },
     ],
     bucket: [
       silhouette(
-        "M38 72C52 58 79 50 106 49C137 48 163 54 174 65C178 69 183 75 181 80C180 87 171 89 158 87C139 84 125 82 104 84C83 86 62 91 46 97C38 100 29 99 28 93C26 87 30 80 38 72Z",
+        "M38 72C52 58 79 50 106 49C137 48 165 54 177 66C183 71 188 77 186 83C184 90 173 93 159 89C139 84 125 82 104 84C83 86 62 91 46 97C38 100 29 99 28 93C26 87 30 80 38 72Z",
         brim,
       ),
       silhouette(
@@ -246,7 +275,7 @@ function hats(color: string): Record<HatId, ReadonlyArray<Shape>> {
         fill: stitchColor,
       },
       {
-        d: "M40 86C67 74 99 70 122 70C141 70 157 72 171 77",
+        d: "M40 86C67 74 99 70 122 70C142 70 161 73 176 80",
         ink: "seam",
         fill: stitchColor,
       },
@@ -298,6 +327,72 @@ function outfits(color: string): Record<OutfitId, ReadonlyArray<Shape>> {
   };
 }
 
+const LAPTOP: Part = {
+  id: "laptop",
+  shapes: [
+    silhouette("M108 190L132 172L193 173L171 203L111 203Q104 202 104 197Q104 194 108 190Z", [
+      "#a3cbc4",
+      linear(["#e3f1dd", "#8cbcb6", "#457d80"]),
+    ]),
+    {
+      d: "M117 191L127 183M125 193L134 186M134 193L143 185",
+      ink: "seam",
+      fill: ["#416768", "#285356"],
+    },
+    silhouette(
+      "M141 191L156 155Q157 151 163 151H193Q199 151 197 157L183 194Q181 199 176 199H145Q138 199 141 191Z",
+      ["#5c9c9a", linear(["#b1d4c2", "#62a6a2", "#346b74"])],
+    ),
+    { d: "M161 174L168 167L174 173L167 180Z", fill: WHITE },
+  ],
+};
+
+const QUESTION: PaintPair = ["#72529e", linear(["#b696db", "#73569d"])];
+const ALERT: PaintPair = ["#cb504b", linear(["#ef8966", "#bf423d"])];
+const DROWSY: PaintPair = ["#536697", linear(["#a3b2de", "#576a9b"])];
+const GOLD: PaintPair = ["#edac38", linear(["#ffe499", "#e9a23e"])];
+
+export const signals: ReadonlyArray<Part> = [
+  {
+    id: "question",
+    shapes: [
+      silhouette(
+        "M159 29C159 19 167 14 177 14C188 14 195 20 195 29C195 40 183 42 182 47H172C172 36 184 34 184 29C184 22 171 22 170 29Z",
+        QUESTION,
+      ),
+      silhouette(ellipse(177, 56, 5.5, 5.5), QUESTION),
+    ],
+  },
+  {
+    id: "drowsy",
+    shapes: [
+      silhouette("M11 66H33V72L22 84H33V91H10V85L21 73H11Z", DROWSY),
+      { d: "M31 49H43V53L37 59H43V63H30V59L36 53H31Z", fill: DROWSY },
+    ],
+  },
+  {
+    id: "alert",
+    shapes: [
+      silhouette("M171 15Q177 11 184 15L182 44Q177 47 173 44Z", ALERT),
+      silhouette(ellipse(177.5, 56, 5.5, 5.5), ALERT),
+    ],
+  },
+  {
+    id: "sparkle-left",
+    shapes: [
+      silhouette("M23 57Q25 70 37 72Q25 74 23 87Q21 74 9 72Q21 70 23 57Z", GOLD),
+      { d: ellipse(33, 46, 3.5, 3.5), fill: QUESTION },
+    ],
+  },
+  {
+    id: "sparkle-right",
+    shapes: [
+      silhouette("M178 16Q180 30 193 32Q180 34 178 48Q176 34 163 32Q176 30 178 16Z", GOLD),
+      { d: ellipse(192, 52, 4, 4), fill: ALERT },
+    ],
+  },
+];
+
 export function buildArt(def: DuckDefinition, style: DuckStyle): Array<Part> {
   const palette = palettes[def.body];
   const feather: PaintPair = [palette.wing, radial(palette.feathers)];
@@ -310,17 +405,32 @@ export function buildArt(def: DuckDefinition, style: DuckStyle): Array<Part> {
   return [
     { id: "tail", shapes: [silhouette(TAIL, feather)] },
     {
+      id: "wing-far",
+      shapes: [
+        silhouette(
+          "M152 153C157 144 168 132 176 127C182 123 187 127 184 135C190 130 193 134 190 141C185 152 173 166 157 170Z",
+          wing,
+        ),
+      ],
+    },
+    {
       id: "feet",
       shapes: [
         silhouette(
           "M115 209C117 215 131 215 139 219C146 223 145 230 139 231L112 232C106 231 104 227 106 222L109 210Z",
           FEET,
         ),
+        { d: "M125 223Q129 224 130 228", ink: "detail" },
+      ],
+    },
+    {
+      id: "foot-near",
+      shapes: [
         silhouette(
           "M85 208C88 215 99 216 105 221C110 226 106 232 99 232L73 232C65 232 62 225 68 220L75 216L77 208Z",
           FEET,
         ),
-        { d: "M87 224Q91 225 92 228M125 223Q129 224 130 228", ink: "detail" },
+        { d: "M87 224Q91 225 92 228", ink: "detail" },
       ],
     },
     plumage(def.body, style === "soft"),
@@ -329,8 +439,10 @@ export function buildArt(def: DuckDefinition, style: DuckStyle): Array<Part> {
       id: "wing",
       shapes: [silhouette(WING, wing), { d: "M72 184Q78 185 82 181", ink: "detail" }],
     },
-    face(style === "soft"),
+    FACE,
+    ...eyes(style === "soft"),
     BEAK,
     { id: "hat", shapes: hats(def.hatColor ?? "#d9534f")[def.hat] },
+    LAPTOP,
   ];
 }

@@ -91,3 +91,26 @@ input[type="color"] {
   padding: 2px;
   width: 100%;
 }
+
+.stage.state-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(76px, 1fr));
+  gap: 8px;
+  justify-content: start;
+  overflow-x: auto;
+}
+
+.state-row figure {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.state-row svg,
+#stage svg {
+  display: block;
+}

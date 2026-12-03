@@ -1,5 +1,5 @@
 import { expect, test } from "vite-plus/test";
-import { BODIES, HATS, OUTFITS, renderDuckSvg } from "../src/index.ts";
+import { BODIES, DUCK_STATES, HATS, OUTFITS, renderDuckSvg } from "../src/index.ts";
 
 const plain = { body: "white", hat: "none", outfit: "none" } as const;
 
@@ -67,3 +67,34 @@ test.each(["sticker", "soft"] as const)("custom colours reach %s output", (style
   expect(svg).toContain("#123456");
   expect(svg).toContain("#654321");
 });
+
+test.each(["sticker", "soft"] as const)(
+  "renders all six %s state poses with no animation",
+  (style) => {
+    const cues = {
+      idle: "eye-near",
+      thinking: "question",
+      working: "laptop",
+      waiting: "drowsy",
+      blocked: "alert",
+      done: "happy-eyes",
+    };
+    for (const state of DUCK_STATES) {
+      for (const body of BODIES) {
+        for (const hat of HATS) {
+          for (const outfit of OUTFITS) {
+            const svg = renderDuckSvg({ body, hat, outfit }, { state, style });
+            expect(svg).toContain(`data-state="${state}"`);
+            expect(svg).toContain(`data-part="${cues[state]}"`);
+            for (const other of DUCK_STATES) {
+              if (other !== state && other !== "idle") {
+                expect(svg).not.toContain(`data-part="${cues[other]}"`);
+              }
+            }
+            expect(svg).not.toMatch(/undefined|data-motion|<animate|<script|@keyframes/);
+          }
+        }
+      }
+    }
+  },
+);

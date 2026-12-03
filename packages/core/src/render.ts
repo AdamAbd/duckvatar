@@ -1,10 +1,13 @@
-import { BORDER, OUTLINE, buildArt } from "./parts.ts";
+import { BORDER, OUTLINE, buildArt, signals } from "./parts.ts";
 import type { DuckStyle, Part } from "./parts.ts";
-import type { DuckDefinition } from "./types.ts";
+import { appearance, stateFrame, isTrack, pivots } from "./poses.ts";
+import type { DuckDefinition, DuckState } from "./types.ts";
 
 export interface RenderOptions {
   /** Rendered width in pixels. Height follows the duck box. Defaults to 220. */
   size?: number;
+  /** Still pose of the agent. Defaults to "idle". */
+  state?: DuckState;
   /** Flat paper sticker or softly lit 3D duck. Defaults to "sticker". */
   style?: DuckStyle;
   /** Draw the white die-cut border. Defaults to true for sticker style. */
@@ -20,7 +23,7 @@ type Gradient = Exclude<NonNullable<Shape["fill"]>[1], string>;
 
 const LINE = 4.6;
 const STICKER = 6.5;
-const VIEW = { x: -4, y: -6, w: 207, h: 254 };
+const VIEW = { x: -8, y: -19, w: 224, h: 267 };
 let nextSvgId = 0;
 
 function attribute(value: string): string {
@@ -60,20 +63,28 @@ function paint(shape: Shape, soft: boolean, registerGradient: (value: Gradient) 
   return `<path d="${d}" fill="${value}"${stroke}/>`;
 }
 
-function backing(parts: ReadonlyArray<Part>, soft: boolean): string {
-  const paths = parts
-    .flatMap((part) => part.shapes.filter((shape) => shape.edge))
+function edges(part: Part): string {
+  return part.shapes
+    .filter((shape) => shape.edge)
     .map((shape) => `<path d="${shape.d}"/>`)
     .join("");
-  const width = (soft ? 0 : LINE) + STICKER * 2;
-  return `<g data-part="sticker" fill="${BORDER}" stroke="${BORDER}" stroke-width="${width}">${paths}</g>`;
 }
 
 /** Render a duck as a standalone SVG string. */
 export function renderDuckSvg(def: DuckDefinition, options: RenderOptions = {}): string {
-  const { size = 220, style = "sticker", sticker = style === "sticker", shadow = true } = options;
+  return renderArt(def, options, false);
+}
+
+/** For the DOM entry point, keep hidden pose parts available for transitions. */
+export function renderArt(def: DuckDefinition, options: RenderOptions, live: boolean): string {
+  const {
+    size = 220,
+    state = "idle",
+    style = "sticker",
+    sticker = style === "sticker",
+    shadow = true,
+  } = options;
   const soft = style === "soft";
-  const parts = buildArt(def, style).filter((part) => part.shapes.length > 0);
   const height = Math.round((size * VIEW.h) / VIEW.w);
   const label = (options.idPrefix ?? "duck").replaceAll(/[^a-z\d_-]/gi, "-");
   const namespace = soft ? `dv-${label}-${++nextSvgId}` : "";
@@ -88,27 +99,71 @@ export function renderDuckSvg(def: DuckDefinition, options: RenderOptions = {}):
     return `url(#${id})`;
   }
 
+  function group(id: string, content: string, edge = false): string {
+    const part = edge ? `data-edge="${id}"` : `data-part="${id}"`;
+    if (!isTrack(id)) {
+      return `<g ${part}>${content}</g>`;
+    }
+
+    const [x, y] = pivots[id];
+    const { transform, opacity } = appearance(stateFrame(state, id));
+    const motion = live ? ` data-motion="${id}"` : "";
+    const pose =
+      transform !== "none" || opacity !== 1 ? `;transform:${transform};opacity:${opacity}` : "";
+    return `<g ${part}${motion} style="transform-origin:${x}px ${y}px${pose}">${content}</g>`;
+  }
+
+  function visible({ id, shapes }: Part): boolean {
+    return shapes.length > 0 && (live || !isTrack(id) || stateFrame(state, id).opacity !== 0);
+  }
+
+  const width = (soft ? 0 : LINE) + STICKER * 2;
+  const backingAttributes = `fill="${BORDER}" stroke="${BORDER}" stroke-width="${width}"`;
+
   const floorColor =
     soft && shadow
       ? registerGradient({ stops: ["#68454b", "#68454b"], radial: [50, 50, 50], fade: true })
       : OUTLINE;
   const floor = shadow
-    ? `<ellipse data-part="shadow" cx="99" cy="231" rx="${soft ? 78 : 69}" ry="${soft ? 13 : 8}" fill="${floorColor}" opacity="${soft ? 0.34 : 0.18}"/>`
+    ? group(
+        "shadow",
+        `<ellipse cx="99" cy="231" rx="${soft ? 78 : 69}" ry="${soft ? 13 : 8}" fill="${floorColor}" opacity="${soft ? 0.34 : 0.18}"/>`,
+      )
+    : "";
+  const parts = buildArt(def, style).filter(visible);
+  const backing = sticker
+    ? `<g data-part="sticker" ${backingAttributes}>${parts
+        .map((part) => {
+          const paths = edges(part);
+          return paths ? group(part.id, paths, true) : "";
+        })
+        .join("")}</g>`
     : "";
   const groups = parts
-    .map((part) => {
-      const shapes = part.shapes.map((shape) => paint(shape, soft, registerGradient)).join("");
-      return `<g data-part="${part.id}">${shapes}</g>`;
-    })
+    .map((part) =>
+      group(part.id, part.shapes.map((shape) => paint(shape, soft, registerGradient)).join("")),
+    )
+    .join("");
+  const marks = signals
+    .filter(visible)
+    .map((part) =>
+      group(
+        part.id,
+        [
+          sticker ? `<g ${backingAttributes}>${edges(part)}</g>` : "",
+          ...part.shapes.map((shape) => paint(shape, soft, registerGradient)),
+        ].join(""),
+      ),
+    )
     .join("");
   const defs = Array.from(gradients, ([value, id]) => gradient(id, value)).join("");
 
   return [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}" width="${size}" height="${height}" stroke-linejoin="round" stroke-linecap="round">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}" width="${size}" height="${height}" stroke-linejoin="round" stroke-linecap="round" data-state="${state}" role="img" aria-label="${state} duck">`,
     defs ? `<defs>${defs}</defs>` : "",
     floor,
-    sticker ? backing(parts, soft) : "",
-    groups,
+    group("duck", backing + groups),
+    marks,
     "</svg>",
   ].join("");
 }

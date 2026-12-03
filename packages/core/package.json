@@ -9,6 +9,7 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.mjs",
+    "./dom": "./dist/dom.mjs",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "happy-dom": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   }

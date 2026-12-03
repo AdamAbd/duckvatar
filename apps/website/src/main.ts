@@ -1,11 +1,14 @@
 import "./style.css";
-import { BODIES, HATS, OUTFITS, renderDuckSvg } from "duckvatar";
-import type { DuckDefinition, RenderOptions } from "duckvatar";
+import { BODIES, DUCK_STATES, HATS, OUTFITS, renderDuckSvg } from "duckvatar";
+import type { DuckDefinition, DuckState, RenderOptions } from "duckvatar";
+import { mountDuck } from "duckvatar/dom";
 
 const STYLES = ["sticker", "soft"] as const;
 let style: NonNullable<RenderOptions["style"]> = "sticker";
 
-const def: DuckDefinition = {
+let state: DuckState = "idle";
+
+let def: DuckDefinition = {
   body: "white",
   hat: "beanie",
   outfit: "scarf",
@@ -21,6 +24,8 @@ app.innerHTML = `
     <div class="stage" id="stage"></div>
     <form id="controls"></form>
   </div>
+  <h2>Agent states at 64 px</h2>
+  <div class="stage state-row" id="states"></div>
   <h2>All combinations</h2>
   <div class="stage grid" id="grid"></div>
 </main>`;
@@ -28,6 +33,19 @@ app.innerHTML = `
 const stage = app.querySelector<HTMLDivElement>("#stage")!;
 const controls = app.querySelector<HTMLFormElement>("#controls")!;
 const grid = app.querySelector<HTMLDivElement>("#grid")!;
+
+const states = app.querySelector<HTMLDivElement>("#states")!;
+const liveDuck = mountDuck(stage, { definition: def, size: 320, style, state });
+const samples = DUCK_STATES.map((sampleState) => {
+  const figure = document.createElement("figure");
+  const avatar = document.createElement("div");
+  const caption = document.createElement("figcaption");
+  caption.textContent = sampleState;
+  avatar.setAttribute("aria-hidden", "true");
+  figure.append(avatar, caption);
+  states.append(figure);
+  return mountDuck(avatar, { definition: def, size: 64, style, state: sampleState });
+});
 
 function select(key: string, options: ReadonlyArray<string>, selected: string): string {
   const items = options
@@ -41,6 +59,7 @@ function color(key: "hatColor" | "outfitColor"): string {
 }
 
 controls.innerHTML = [
+  select("state", DUCK_STATES, state),
   select("style", STYLES, style),
   select("body", BODIES, def.body),
   select("hat", HATS, def.hat),
@@ -49,8 +68,7 @@ controls.innerHTML = [
   color("outfitColor"),
 ].join("");
 
-function draw(): void {
-  stage.innerHTML = renderDuckSvg(def, { size: 320, style });
+function drawCombinations(): void {
   const cells: Array<string> = [];
   for (const body of BODIES) {
     for (const hat of HATS) {
@@ -72,13 +90,34 @@ function text(value: unknown, fallback: string | undefined): string | undefined 
 
 controls.addEventListener("input", () => {
   const data = new FormData(controls);
-  style = pick(STYLES, data.get("style"), style);
-  def.body = pick(BODIES, data.get("body"), def.body);
-  def.hat = pick(HATS, data.get("hat"), def.hat);
-  def.outfit = pick(OUTFITS, data.get("outfit"), def.outfit);
-  def.hatColor = text(data.get("hatColor"), def.hatColor);
-  def.outfitColor = text(data.get("outfitColor"), def.outfitColor);
-  draw();
+  const nextState = pick(DUCK_STATES, data.get("state"), state);
+  const nextStyle = pick(STYLES, data.get("style"), style);
+  const definition = {
+    body: pick(BODIES, data.get("body"), def.body),
+    hat: pick(HATS, data.get("hat"), def.hat),
+    outfit: pick(OUTFITS, data.get("outfit"), def.outfit),
+    hatColor: text(data.get("hatColor"), def.hatColor),
+    outfitColor: text(data.get("outfitColor"), def.outfitColor),
+  };
+  const costumeChanged =
+    definition.body !== def.body ||
+    definition.hat !== def.hat ||
+    definition.outfit !== def.outfit ||
+    definition.hatColor !== def.hatColor ||
+    definition.outfitColor !== def.outfitColor;
+  const styleChanged = nextStyle !== style;
+  state = nextState;
+  style = nextStyle;
+  def = definition;
+
+  const appearance = costumeChanged ? { style, definition } : { style };
+  liveDuck.update({ ...appearance, state });
+  if (costumeChanged || styleChanged) {
+    for (const sample of samples) {
+      sample.update(appearance);
+    }
+    drawCombinations();
+  }
 });
 
-draw();
+drawCombinations();

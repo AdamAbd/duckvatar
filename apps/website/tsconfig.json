@@ -4,7 +4,10 @@
     "module": "esnext",
     "lib": ["ES2023", "DOM"],
     "types": ["vite/client"],
-    "paths": { "duckvatar": ["../../packages/core/src/index.ts"] },
+    "paths": {
+      "duckvatar": ["../../packages/core/src/index.ts"],
+      "duckvatar/dom": ["../../packages/core/src/dom.ts"]
+    },
     "allowArbitraryExtensions": true,
     "skipLibCheck": true,
 
