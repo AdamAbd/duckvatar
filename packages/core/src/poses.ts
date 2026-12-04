@@ -9,14 +9,35 @@ export const pivots = {
   "foot-near": [79, 213],
   "eye-near": [107, 104],
   "eye-far": [150, 98],
-  "sleepy-eyes": [127, 103],
+  "gaze-near": [107, 104],
+  "gaze-far": [150, 98],
+  "sleepy-eyes": [127, 98],
   "happy-eyes": [127, 103],
-  laptop: [152, 182],
+  "brows-thinking": [127, 86],
+  "brows-working": [127, 87],
+  "brows-blocked": [127, 85],
+  sweat: [44, 110],
+  laptop: [148, 184],
   question: [177, 39],
-  drowsy: [23, 79],
+  drowsy: [182, 30],
+  "drowsy-1": [169, 48.5],
+  "drowsy-2": [169, 48.5],
+  "drowsy-3": [169, 48.5],
   alert: [177, 39],
   "sparkle-left": [23, 72],
   "sparkle-right": [178, 32],
+  "confetti-0": [106, 62],
+  "confetti-1": [106, 62],
+  "confetti-2": [106, 62],
+  "confetti-3": [106, 62],
+  "confetti-4": [106, 62],
+  "confetti-5": [106, 62],
+  "confetti-6": [106, 62],
+  "confetti-7": [106, 62],
+  "confetti-8": [106, 62],
+  "confetti-9": [106, 62],
+  "confetti-10": [106, 62],
+  "confetti-11": [106, 62],
 } as const;
 
 export type Track = keyof typeof pivots;
@@ -32,6 +53,25 @@ export interface Frame {
 
 type Pose = Partial<Record<Track, Frame>>;
 
+const TAU = Math.PI * 2;
+const round = (n: number) => Math.round(n * 100) / 100;
+
+/** Neon-style floating sleep Z trajectory for normalized phase p in [0, 1]. */
+export function sleepZFrame(p: number): Frame {
+  const alpha = Math.sin(p * Math.PI);
+  const scale = round(0.64 + p * 0.64);
+  return {
+    x: round(Math.sin(p * TAU) * 3.4 + p * 26),
+    y: round(2 - p * 44),
+    angle: round(Math.sin(p * TAU) * 8.5),
+    scaleX: scale,
+    scaleY: scale,
+    opacity: round(Math.pow(Math.max(0, alpha), 0.6) * 0.96),
+  };
+}
+
+export const SLEEP_Z_PHASES = [0.16, 0.5, 0.82] as const;
+
 const hidden = { opacity: 0 };
 const open = { opacity: 1 };
 
@@ -40,32 +80,43 @@ const poses: Record<DuckState, Pose> = {
   thinking: {
     duck: { angle: -5 },
     wing: { angle: -108 },
-    "eye-near": { x: -1, y: -4 },
-    "eye-far": { x: -1, y: -3 },
+    "eye-near": { x: 0.4, y: -0.5 },
+    "eye-far": { x: 0.4, y: -0.4 },
+    "gaze-near": { x: 2.3, y: -2.4 },
+    "gaze-far": { x: 1.9, y: -2.0 },
+    "brows-thinking": open,
     question: { x: 7, y: -6, opacity: 1 },
   },
   working: {
     duck: { angle: 3 },
-    wing: { angle: -63 },
-    "eye-near": { y: 2, scaleY: 0.75 },
-    "eye-far": { y: 1, scaleY: 0.75 },
+    wing: { angle: -66 },
+    "eye-near": { x: 0.8, y: 1.2 },
+    "eye-far": { x: 0.6, y: 0.8 },
+    "gaze-near": { x: 2.2, y: 2.2 },
+    "gaze-far": { x: 1.7, y: 1.8 },
+    "brows-working": open,
     laptop: { x: -3, opacity: 1 },
   },
   waiting: {
     duck: { angle: 5, scaleY: 0.96 },
     tail: { angle: -8 },
     "foot-near": { angle: -9 },
-    "eye-near": hidden,
-    "eye-far": hidden,
+    "gaze-near": { x: 0.6, y: 3.4 },
+    "gaze-far": { x: 0.5, y: 2.6 },
     "sleepy-eyes": open,
     drowsy: open,
+    "drowsy-1": sleepZFrame(SLEEP_Z_PHASES[0]),
+    "drowsy-2": sleepZFrame(SLEEP_Z_PHASES[1]),
+    "drowsy-3": sleepZFrame(SLEEP_Z_PHASES[2]),
   },
   blocked: {
     duck: { angle: -3, y: -3 },
     wing: { angle: 42 },
     tail: { angle: 12 },
-    "eye-near": { scaleX: 1.14, scaleY: 1.12 },
-    "eye-far": { scaleX: 1.14, scaleY: 1.1 },
+    "eye-near": { scaleX: 1.12, scaleY: 1.12 },
+    "eye-far": { scaleX: 1.12, scaleY: 1.12 },
+    "brows-blocked": open,
+    sweat: open,
     alert: { x: 8, y: -5, opacity: 1 },
   },
   done: {
@@ -83,12 +134,31 @@ const defaults: Pose = {
   "wing-far": hidden,
   "sleepy-eyes": hidden,
   "happy-eyes": hidden,
+  "brows-thinking": hidden,
+  "brows-working": hidden,
+  "brows-blocked": hidden,
+  sweat: hidden,
   laptop: hidden,
   question: hidden,
   drowsy: hidden,
+  "drowsy-1": sleepZFrame(SLEEP_Z_PHASES[0]),
+  "drowsy-2": sleepZFrame(SLEEP_Z_PHASES[1]),
+  "drowsy-3": sleepZFrame(SLEEP_Z_PHASES[2]),
   alert: hidden,
   "sparkle-left": hidden,
   "sparkle-right": hidden,
+  "confetti-0": hidden,
+  "confetti-1": hidden,
+  "confetti-2": hidden,
+  "confetti-3": hidden,
+  "confetti-4": hidden,
+  "confetti-5": hidden,
+  "confetti-6": hidden,
+  "confetti-7": hidden,
+  "confetti-8": hidden,
+  "confetti-9": hidden,
+  "confetti-10": hidden,
+  "confetti-11": hidden,
 };
 
 export function isTrack(part: string): part is Track {

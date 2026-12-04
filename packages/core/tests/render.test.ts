@@ -98,3 +98,28 @@ test.each(["sticker", "soft"] as const)(
     }
   },
 );
+
+test("renders expressive eye parts and staggered sleep Z tracks for each state", () => {
+  const idle = renderDuckSvg(plain, { state: "idle" });
+  expect(idle).toContain('data-part="gaze-near"');
+  expect(idle).toContain('data-part="gaze-far"');
+
+  const thinking = renderDuckSvg(plain, { state: "thinking" });
+  expect(thinking).toContain('data-part="brows-thinking"');
+
+  const working = renderDuckSvg(plain, { state: "working" });
+  expect(working).toContain('data-part="brows-working"');
+  expect(working).toContain('data-part="laptop"');
+
+  const waiting = renderDuckSvg(plain, { state: "waiting" });
+  expect(waiting).toContain('data-part="eye-near"');
+  expect(waiting).toContain('data-part="sleepy-eyes"');
+  expect(waiting).toContain('data-part="drowsy-1"');
+  expect(waiting).toContain('data-part="drowsy-2"');
+  expect(waiting).toContain('data-part="drowsy-3"');
+
+  const blocked = renderDuckSvg(plain, { state: "blocked" });
+  expect(blocked).toContain('data-part="eye-near"');
+  expect(blocked).toContain('data-part="brows-blocked"');
+  expect(blocked).toContain('data-part="sweat"');
+});

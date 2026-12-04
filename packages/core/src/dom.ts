@@ -46,18 +46,20 @@ export function mountDuck(element: Element, options: MountOptions): MountedDuck 
       }
 
       const still = stateFrame(state, track);
-      const beats = [[0, {}], ...motion.beats, [1, {}]] as const;
+      const beats = motion.absolute ? motion.beats : ([[0, {}], ...motion.beats, [1, {}]] as const);
       const frames = beats.map(([offset, frame]) => ({
-        ...appearance({ ...still, ...frame }),
+        ...appearance(motion.absolute ? frame : { ...still, ...frame }),
         offset,
-        easing: loopEasing,
+        easing: motion.easing ?? loopEasing,
       }));
-      animations.push(
-        node.animate(frames, {
-          duration: motion.duration,
-          iterations: motion.iterations ?? Infinity,
-        }),
-      );
+      const timing: KeyframeAnimationOptions = {
+        duration: motion.duration,
+        iterations: motion.iterations ?? Infinity,
+      };
+      if (motion.delay !== undefined) {
+        timing.delay = motion.delay;
+      }
+      animations.push(node.animate(frames, timing));
     }
   }
 

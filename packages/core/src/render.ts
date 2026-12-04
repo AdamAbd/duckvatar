@@ -1,4 +1,4 @@
-import { BORDER, OUTLINE, buildArt, signals } from "./parts.ts";
+import { BORDER, OUTLINE, buildArt, confettiParts, signals } from "./parts.ts";
 import type { DuckStyle, Part } from "./parts.ts";
 import { appearance, stateFrame, isTrack, pivots } from "./poses.ts";
 import type { DuckDefinition, DuckState } from "./types.ts";
@@ -53,6 +53,22 @@ function paint(shape: Shape, soft: boolean, registerGradient: (value: Gradient) 
   if (ink === "seam") {
     return `<path d="${d}" fill="none" stroke="${value}" stroke-width="${soft ? 1.6 : 2}" stroke-opacity="${soft ? 0.48 : 0.85}"/>`;
   }
+  if (ink === "brow") {
+    return `<path d="${d}" fill="none" stroke="${value}" stroke-width="${soft ? 3.2 : 3.6}"${soft ? ' stroke-opacity="0.88"' : ""}/>`;
+  }
+  if (ink === "glow") {
+    return `<path d="${d}" fill="none" stroke="${value}" stroke-width="${soft ? 3.8 : 3.4}" stroke-opacity="0.92"/>`;
+  }
+  if (ink === "z") {
+    if (soft) {
+      return `<path d="${d}" fill="none" stroke="${value}" stroke-width="5"/>`;
+    }
+    return `<path d="${d}" fill="none" stroke="${OUTLINE}" stroke-width="8.4"/><path d="${d}" fill="none" stroke="${value}" stroke-width="4"/>`;
+  }
+  if (ink === "confetti") {
+    const stroke = soft ? "" : ` stroke="${OUTLINE}" stroke-width="2.8"`;
+    return `<path d="${d}" fill="${value}"${stroke}/>`;
+  }
   if (ink === "detail") {
     const stroke = soft
       ? ' stroke="#805338" stroke-width="1.4" stroke-opacity="0.34"'
@@ -66,7 +82,9 @@ function paint(shape: Shape, soft: boolean, registerGradient: (value: Gradient) 
 function edges(part: Part): string {
   return part.shapes
     .filter((shape) => shape.edge)
-    .map((shape) => `<path d="${shape.d}"/>`)
+    .map((shape) =>
+      shape.ink === "z" ? `<path d="${shape.d}" fill="none"/>` : `<path d="${shape.d}"/>`,
+    )
     .join("");
 }
 
@@ -87,15 +105,28 @@ export function renderArt(def: DuckDefinition, options: RenderOptions, live: boo
   const soft = style === "soft";
   const height = Math.round((size * VIEW.h) / VIEW.w);
   const label = (options.idPrefix ?? "duck").replaceAll(/[^a-z\d_-]/gi, "-");
-  const namespace = soft ? `dv-${label}-${++nextSvgId}` : "";
+  let namespace = "";
+  function ensureNamespace(): string {
+    if (!namespace) {
+      namespace = `dv-${label}-${++nextSvgId}`;
+    }
+    return namespace;
+  }
   const gradients = new Map<Gradient, string>();
+  const clips: Array<[id: string, d: string]> = [];
 
   function registerGradient(value: Gradient): string {
     let id = gradients.get(value);
     if (!id) {
-      id = `${namespace}-${gradients.size + 1}`;
+      id = `${ensureNamespace()}-${gradients.size + 1}`;
       gradients.set(value, id);
     }
+    return `url(#${id})`;
+  }
+
+  function registerClip(d: string): string {
+    const id = `${ensureNamespace()}-c${clips.length + 1}`;
+    clips.push([id, d]);
     return `url(#${id})`;
   }
 
@@ -113,8 +144,30 @@ export function renderArt(def: DuckDefinition, options: RenderOptions, live: boo
     return `<g ${part}${motion} style="transform-origin:${x}px ${y}px${pose}">${content}</g>`;
   }
 
-  function visible({ id, shapes }: Part): boolean {
-    return shapes.length > 0 && (live || !isTrack(id) || stateFrame(state, id).opacity !== 0);
+  function visible({ id, shapes, children }: Part): boolean {
+    return (
+      (shapes.length > 0 || (children?.length ?? 0) > 0) &&
+      (live || !isTrack(id) || stateFrame(state, id).opacity !== 0)
+    );
+  }
+
+  function renderPart(part: Part): string {
+    const content = [
+      ...part.shapes.map((shape) => paint(shape, soft, registerGradient)),
+      ...(part.children?.filter(visible).map(renderPart) ?? []),
+    ].join("");
+    const grouped = group(part.id, content);
+    return part.clip ? `<g clip-path="${registerClip(part.clip)}">${grouped}</g>` : grouped;
+  }
+
+  function renderMark(part: Part): string {
+    const ownBacking = sticker ? edges(part) : "";
+    const content = [
+      ownBacking ? `<g ${backingAttributes}>${ownBacking}</g>` : "",
+      ...part.shapes.map((shape) => paint(shape, soft, registerGradient)),
+      ...(part.children?.filter(visible).map(renderMark) ?? []),
+    ].join("");
+    return group(part.id, content);
   }
 
   const width = (soft ? 0 : LINE) + STICKER * 2;
@@ -139,29 +192,19 @@ export function renderArt(def: DuckDefinition, options: RenderOptions, live: boo
         })
         .join("")}</g>`
     : "";
-  const groups = parts
-    .map((part) =>
-      group(part.id, part.shapes.map((shape) => paint(shape, soft, registerGradient)).join("")),
-    )
-    .join("");
-  const marks = signals
-    .filter(visible)
-    .map((part) =>
-      group(
-        part.id,
-        [
-          sticker ? `<g ${backingAttributes}>${edges(part)}</g>` : "",
-          ...part.shapes.map((shape) => paint(shape, soft, registerGradient)),
-        ].join(""),
-      ),
-    )
-    .join("");
-  const defs = Array.from(gradients, ([value, id]) => gradient(id, value)).join("");
+  const burst = confettiParts.filter(visible).map(renderPart).join("");
+  const groups = parts.map(renderPart).join("");
+  const marks = signals.filter(visible).map(renderMark).join("");
+  const defs = [
+    ...Array.from(gradients, ([value, id]) => gradient(id, value)),
+    ...clips.map(([id, d]) => `<clipPath id="${id}"><path d="${d}"/></clipPath>`),
+  ].join("");
 
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${VIEW.x} ${VIEW.y} ${VIEW.w} ${VIEW.h}" width="${size}" height="${height}" stroke-linejoin="round" stroke-linecap="round" data-state="${state}" role="img" aria-label="${state} duck">`,
     defs ? `<defs>${defs}</defs>` : "",
     floor,
+    burst,
     group("duck", backing + groups),
     marks,
     "</svg>",

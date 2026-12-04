@@ -42,7 +42,7 @@ type Gradient = {
 };
 type Paint = string | Gradient;
 type PaintPair = [sticker: string, soft: Paint];
-type Ink = "outline" | "detail" | "seam";
+type Ink = "outline" | "detail" | "seam" | "brow" | "glow" | "z" | "confetti";
 
 interface Shape {
   d: string;
@@ -55,6 +55,9 @@ interface Shape {
 export interface Part {
   id: string;
   shapes: ReadonlyArray<Shape>;
+  children?: ReadonlyArray<Part>;
+  /** Static clip path applied outside this part's animated transform. */
+  clip?: string;
 }
 
 const radial = (stops: ReadonlyArray<string>, x = 33, y = 24, radius = 78): Gradient => ({
@@ -67,8 +70,11 @@ const linear = (stops: ReadonlyArray<string>, offsets?: ReadonlyArray<number>): 
 });
 
 const WHITE: PaintPair = ["#fffaf0", "#fff8e5"];
+const CATCHLIGHT: PaintPair = ["#ffffff", "#ffffff"];
+const SWEAT: PaintPair = ["#9fdcff", radial(["#e8faff", "#9fdcff", "#5baee0"], 35, 30, 76)];
 const FEET: PaintPair = ["#f5a04d", radial(["#ffca6e", "#f3a24b", "#c66a2d"])];
-const EYES: PaintPair = [OUTLINE, radial(["#694637", "#3c2721", "#211815"], 35, 25, 70)];
+const EYES: PaintPair = [OUTLINE, radial(["#634136", "#372321", "#1d1414"], 36, 26, 72)];
+const BROW_COLOR: PaintPair = [OUTLINE, "#4a3035"];
 const BLUSH: PaintPair = [
   "#f4a29c",
   { ...radial(["#f3a08e", "#f3a08e", "#f3a08e"], 50, 50, 50), fade: true, offsets: [0, 25, 100] },
@@ -162,31 +168,51 @@ function plumage(body: BodyId, soft: boolean): Part {
   return { id: "body", shapes };
 }
 
-function eyes(soft: boolean): Array<Part> {
-  const reflected: PaintPair = ["#b18162", "#997658"];
+const LID_FILLS: Record<BodyId, PaintPair> = {
+  white: ["#fff5e4", linear(["#fae9ce", "#e8ceb1"])],
+  mallard: ["#378d74", linear(["#3e9578", "#27705e"])],
+  yellow: ["#ffdb68", linear(["#ffda65", "#eeb03b"])],
+};
+
+function eyes(body: BodyId): Array<Part> {
+  const lid = LID_FILLS[body];
   return [
     {
       id: "eye-near",
-      shapes: [
-        { d: ellipse(107, 104, 9.7, 12.7), fill: EYES },
-        { d: ellipse(104.1, 99.8, 3.25, 3.75), fill: WHITE },
-        ...(soft ? [{ d: ellipse(111, 110, 1.5, 1.8), fill: reflected }] : []),
+      shapes: [{ d: ellipse(107, 104, 9.7, 12.7), fill: EYES }],
+      children: [
+        {
+          id: "gaze-near",
+          shapes: [{ d: ellipse(103.8, 99.4, 3.5, 3.9), fill: CATCHLIGHT }],
+        },
       ],
     },
     {
       id: "eye-far",
-      shapes: [
-        { d: ellipse(150, 97.9, 7.7, 9.4), fill: EYES },
-        { d: ellipse(147.6, 94.7, 2.7, 3), fill: WHITE },
-        ...(soft ? [{ d: ellipse(152.5, 102.6, 1.3, 1.5), fill: reflected }] : []),
+      shapes: [{ d: ellipse(150, 97.9, 7.7, 9.4), fill: EYES }],
+      children: [
+        {
+          id: "gaze-far",
+          shapes: [{ d: ellipse(147.4, 94.4, 2.8, 3.1), fill: CATCHLIGHT }],
+        },
       ],
     },
     {
       id: "sleepy-eyes",
+      clip: `${ellipse(107, 104, 11.4, 13.4)}${ellipse(150, 97.9, 9.2, 10.1)}`,
       shapes: [
         {
-          d: "M96 103Q105 106 117 101Q118 112 109 114Q100 116 96 103ZM142 98Q150 100 158 96Q157 105 151 107Q145 107 142 98Z",
-          fill: EYES,
+          d: "M94 76H120V102.2Q107 106.4 94 102.6Z",
+          fill: lid,
+        },
+        {
+          d: "M139 76H161V96.4Q150 99.6 139 96.8Z",
+          fill: lid,
+        },
+        {
+          d: "M95.6 102.4Q107 106.8 118.4 102.0M141.0 96.6Q150 100.0 159.0 96.2",
+          ink: "brow",
+          fill: BROW_COLOR,
         },
       ],
     },
@@ -197,6 +223,46 @@ function eyes(soft: boolean): Array<Part> {
           d: "M96 107Q100 91 109 93Q117 95 118 105Q118 109 114 107Q106 97 100 108Q97 111 96 107ZM141 101Q143 89 150 89Q155 89 158 97Q160 101 156 101Q150 93 145 102Q142 105 141 101Z",
           fill: EYES,
         },
+      ],
+    },
+    {
+      id: "brows-thinking",
+      shapes: [
+        {
+          d: "M98.4 86.4Q106.4 83.2 114.6 85.4M143.8 82.0Q150 78.8 156.6 81.8",
+          ink: "brow",
+          fill: BROW_COLOR,
+        },
+      ],
+    },
+    {
+      id: "brows-working",
+      shapes: [
+        {
+          d: "M99.2 86.0Q107.2 87.2 115.2 89.2M143.6 86.2Q149.6 84.8 156.0 83.8",
+          ink: "brow",
+          fill: BROW_COLOR,
+        },
+      ],
+    },
+    {
+      id: "brows-blocked",
+      shapes: [
+        {
+          d: "M97.2 88.2Q104.2 85.6 112.2 82.4M145.0 80.2Q151.2 81.8 157.8 84.8",
+          ink: "brow",
+          fill: BROW_COLOR,
+        },
+      ],
+    },
+    {
+      id: "sweat",
+      shapes: [
+        silhouette(
+          "M44 97C48 104 52 108 52 113C52 118 48.5 121 44 121C39.5 121 36 118 36 113C36 108 40 104 44 97Z",
+          SWEAT,
+        ),
+        { d: ellipse(41, 114, 2, 2), fill: CATCHLIGHT },
       ],
     },
   ];
@@ -289,16 +355,29 @@ function outfits(color: string): Record<OutfitId, ReadonlyArray<Shape>> {
     dark(color, 0.22),
     linear([light(color, 0.19), color, dark(color, 0.44)]),
   ];
+  const stripe: PaintPair = [
+    light(color, 0.78),
+    linear([light(color, 0.88), light(color, 0.72), light(color, 0.52)]),
+  ];
+  const tailShade: PaintPair = [dark(color, 0.14), dark(color, 0.2)];
   const yarn: PaintPair = [dark(color, 0.26), dark(color, 0.36)];
   const cream: PaintPair = ["#ffe1a0", linear(["#fff0bb", "#f4cd7e", "#b27c4e"])];
+  const scarfTail =
+    "M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z";
   return {
     none: [],
     scarf: [
-      silhouette(
-        "M75 144C72 158 60 171 48 173L51 179L42 182L47 191C58 191 70 184 78 174C87 164 89 156 90 151Z",
-        fabric,
-      ),
-      { d: "M49 181Q60 179 65 172", ink: "seam", fill: yarn },
+      silhouette(scarfTail, fabric),
+      {
+        d: "M143.5 151.5L149 151L150.5 178.2L144.8 179Z",
+        fill: tailShade,
+      },
+      {
+        d: "M122.4 178.5Q136.5 181.2 150.5 178.2L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z",
+        fill: stripe,
+      },
+      { d: "M123.5 178.7Q136.5 181.2 149.8 178.4", ink: "outline" },
+      { d: scarfTail, ink: "outline" },
       silhouette(
         "M60 137C81 148 132 151 157 137C161 135 166 141 166 147C166 153 164 157 160 159C134 172 87 167 61 156C55 153 54 142 60 137Z",
         fabric,
@@ -330,27 +409,64 @@ function outfits(color: string): Record<OutfitId, ReadonlyArray<Shape>> {
 const LAPTOP: Part = {
   id: "laptop",
   shapes: [
-    silhouette("M108 190L132 172L193 173L171 203L111 203Q104 202 104 197Q104 194 108 190Z", [
-      "#a3cbc4",
-      linear(["#e3f1dd", "#8cbcb6", "#457d80"]),
-    ]),
+    // Keyboard deck + solid lower lip, aligned cleanly to the right-side hinge.
+    silhouette(
+      "M98 193L124 177.5Q126.5 176.2 130 176.6L177 182Q179.5 182.5 178 185.5L151 204Q148.5 206 144.5 205.5L99 200.5Q95 200 95 196.8Q95 194.8 98 193Z",
+      ["#a3cbc4", linear(["#e3f1dd", "#8cbcb6", "#457d80"])],
+    ),
     {
-      d: "M117 191L127 183M125 193L134 186M134 193L143 185",
+      d: "M96 197L145.5 202.2Q148 202.5 149.8 201L151 204Q148.5 206 144.5 205.5L99 200.5Q95.5 200 96 197Z",
+      fill: ["#74a5a0", linear(["#7baaa5", "#3f7176"])],
+    },
+    {
+      d: "M108.5 191L129 179.5M119 192.5L139.5 181M129.5 194L150 182.5M116 196.2L128 197.4",
       ink: "seam",
       fill: ["#416768", "#285356"],
     },
+    // Subtle glowing cyan screen edge facing the duck along the inner lid rim.
+    {
+      d: "M145.8 196.2L161 162",
+      ink: "glow",
+      fill: ["#86ecff", "#86ecff"],
+    },
+    // Angled lid rising straight from the base's right hinge with clean perspective depth.
     silhouette(
-      "M141 191L156 155Q157 151 163 151H193Q199 151 197 157L183 194Q181 199 176 199H145Q138 199 141 191Z",
+      "M147 198L162 162.5Q163.5 158.8 167.2 156.6L190 144Q194.2 141.8 193 146.5L178 182.5Q176.5 186 172.8 188.2L150 200.5Q145.5 202.5 147 198Z",
       ["#5c9c9a", linear(["#b1d4c2", "#62a6a2", "#346b74"])],
     ),
-    { d: "M161 174L168 167L174 173L167 180Z", fill: WHITE },
+    // Perspective-aligned emblem centered on the lid back.
+    { d: "M172.0 166.8L176.0 170.5L168.4 178.4L164.4 174.7Z", fill: WHITE },
   ],
 };
 
 const QUESTION: PaintPair = ["#72529e", linear(["#b696db", "#73569d"])];
 const ALERT: PaintPair = ["#cb504b", linear(["#ef8966", "#bf423d"])];
-const DROWSY: PaintPair = ["#536697", linear(["#a3b2de", "#576a9b"])];
+const DROWSY: PaintPair = ["#8ca0e0", "#687ec2"];
 const GOLD: PaintPair = ["#edac38", linear(["#ffe499", "#e9a23e"])];
+const SLEEP_Z = "M163 42H175L163 55H175";
+
+export const CONFETTI_COUNT = 12;
+
+const CONFETTI_COLORS: ReadonlyArray<PaintPair> = [
+  ["#ff7d95", linear(["#ffb2c0", "#ff7d95"])],
+  ["#47b8a8", linear(["#8be0d3", "#47b8a8"])],
+  ["#ffc93e", linear(["#ffe58a", "#f2ae24"])],
+  ["#6a8ee8", linear(["#a4bdf7", "#5c7ee0"])],
+];
+
+function roundRect(x: number, y: number, w: number, h: number, r: number): string {
+  return `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
+}
+
+export const confettiParts: ReadonlyArray<Part> = Array.from({ length: CONFETTI_COUNT }, (_, i) => {
+  const cx = 106;
+  const cy = 62;
+  const d = i % 3 === 2 ? ellipse(cx, cy, 3.8, 3.8) : roundRect(cx - 5.5, cy - 3.2, 11, 6.4, 2);
+  return {
+    id: `confetti-${i}`,
+    shapes: [{ d, fill: CONFETTI_COLORS[i % CONFETTI_COLORS.length], ink: "confetti" }],
+  };
+});
 
 export const signals: ReadonlyArray<Part> = [
   {
@@ -365,9 +481,11 @@ export const signals: ReadonlyArray<Part> = [
   },
   {
     id: "drowsy",
-    shapes: [
-      silhouette("M11 66H33V72L22 84H33V91H10V85L21 73H11Z", DROWSY),
-      { d: "M31 49H43V53L37 59H43V63H30V59L36 53H31Z", fill: DROWSY },
+    shapes: [],
+    children: [
+      { id: "drowsy-1", shapes: [{ d: SLEEP_Z, fill: DROWSY, ink: "z", edge: true }] },
+      { id: "drowsy-2", shapes: [{ d: SLEEP_Z, fill: DROWSY, ink: "z", edge: true }] },
+      { id: "drowsy-3", shapes: [{ d: SLEEP_Z, fill: DROWSY, ink: "z", edge: true }] },
     ],
   },
   {
@@ -435,14 +553,14 @@ export function buildArt(def: DuckDefinition, style: DuckStyle): Array<Part> {
     },
     plumage(def.body, style === "soft"),
     { id: "outfit", shapes: outfits(outfitColor)[def.outfit] },
+    LAPTOP,
     {
       id: "wing",
       shapes: [silhouette(WING, wing), { d: "M72 184Q78 185 82 181", ink: "detail" }],
     },
     FACE,
-    ...eyes(style === "soft"),
+    ...eyes(def.body),
     BEAK,
     { id: "hat", shapes: hats(def.hatColor ?? "#d9534f")[def.hat] },
-    LAPTOP,
   ];
 }

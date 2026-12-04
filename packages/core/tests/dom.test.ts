@@ -6,7 +6,7 @@ import { renderDuckSvg } from "../src/index.ts";
 const definition = { body: "white", hat: "beanie", outfit: "scarf" } as const;
 
 const pref = Object.assign(new EventTarget(), { matches: false });
-const animate = vi.fn(() => ({
+const animate = vi.fn((_frames?: unknown, _options?: KeyframeAnimationOptions) => ({
   cancel: vi.fn(),
   finished: new Promise<Animation>(() => {}),
 }));
@@ -98,5 +98,29 @@ test("follows reduced motion, shows the static pose, and allows overrides in bot
   pref.matches = true;
   pref.dispatchEvent(new Event("change"));
   expect(restarted?.cancel).toHaveBeenCalledOnce();
+  duck.destroy();
+});
+
+test("waiting state plays staggered negative-delay sleep Z loops", () => {
+  const duck = mountDuck(document.body, { definition, state: "waiting" });
+  const delays = animate.mock.calls
+    .map(([, options]) => options?.delay)
+    .filter((delay): delay is number => typeof delay === "number" && delay < 0);
+  expect(delays).toHaveLength(3);
+  expect(new Set(delays).size).toBe(3);
+  duck.destroy();
+});
+
+test("done state loops bounce continuously, bursts confetti once, and alternates sparkles", () => {
+  const duck = mountDuck(document.body, { definition, state: "done" });
+  const oneShot = animate.mock.calls.filter(([, options]) => options?.iterations === 1);
+  const looping = animate.mock.calls.filter(([, options]) => options?.iterations === Infinity);
+  const sparkleDelays = looping
+    .map(([, options]) => options?.delay)
+    .filter((delay): delay is number => typeof delay === "number" && delay < 0);
+  expect(oneShot).toHaveLength(12);
+  expect(looping.length).toBeGreaterThanOrEqual(6);
+  expect(sparkleDelays).toHaveLength(2);
+  expect(new Set(sparkleDelays).size).toBe(2);
   duck.destroy();
 });
