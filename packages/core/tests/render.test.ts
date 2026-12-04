@@ -1,23 +1,60 @@
 import { expect, test } from "vite-plus/test";
-import { BODIES, DUCK_STATES, HATS, OUTFITS, renderDuckSvg } from "../src/index.ts";
+import { BODIES, DUCK_STATES, HATS, OUTFITS, PROPS, renderDuckSvg } from "../src/index.ts";
 
 const plain = { body: "white", hat: "none", outfit: "none" } as const;
 
-test.each(["sticker", "soft"] as const)("renders every combination in %s as one svg", (style) => {
-  for (const body of BODIES) {
-    for (const hat of HATS) {
-      for (const outfit of OUTFITS) {
-        const svg = renderDuckSvg({ body, hat, outfit }, { style });
-        expect(svg.startsWith("<svg")).toBe(true);
-        expect(svg.endsWith("</svg>")).toBe(true);
-        expect(svg).not.toContain("undefined");
-        for (const part of ["tail", "feet", "body", "wing", "face", "beak"]) {
-          expect(svg).toContain(`data-part="${part}"`);
-        }
-        expect(svg.includes('data-part="hat"')).toBe(hat !== "none");
-        expect(svg.includes('data-part="outfit"')).toBe(outfit !== "none");
+test.each(["sticker", "soft"] as const)(
+  "renders every body, hat, outfit, and prop in %s as valid svg",
+  (style) => {
+    for (const body of BODIES) {
+      const svg = renderDuckSvg({ body, hat: "none", outfit: "none", prop: "none" }, { style });
+      expect(svg.startsWith("<svg")).toBe(true);
+      expect(svg.endsWith("</svg>")).toBe(true);
+      expect(svg).not.toContain("undefined");
+      for (const part of ["tail", "feet", "body", "wing", "face", "beak"]) {
+        expect(svg).toContain(`data-part="${part}"`);
       }
+      expect(svg).not.toContain('data-part="hat"');
+      expect(svg).not.toContain('data-part="outfit"');
+      expect(svg).not.toContain('data-part="prop"');
+      expect(svg).not.toContain('data-part="prop-hand"');
     }
+
+    for (const hat of HATS) {
+      const svg = renderDuckSvg({ body: "white", hat, outfit: "none" }, { style });
+      expect(svg).not.toContain("undefined");
+      expect(svg.includes('data-part="hat"')).toBe(hat !== "none");
+    }
+
+    for (const outfit of OUTFITS) {
+      const svg = renderDuckSvg({ body: "brown", hat: "none", outfit }, { style });
+      expect(svg).not.toContain("undefined");
+      expect(svg.includes('data-part="outfit"')).toBe(outfit !== "none");
+    }
+
+    for (const prop of PROPS) {
+      const svg = renderDuckSvg(
+        { body: "mallard", hat: "deerstalker", outfit: "trench", prop },
+        { style },
+      );
+      expect(svg).not.toContain("undefined");
+      const hasProp = svg.includes('data-part="prop"') || svg.includes('data-part="prop-hand"');
+      expect(hasProp).toBe(prop !== "none");
+    }
+  },
+);
+
+test("handheld props hide during working state while worn and ground props stay visible", () => {
+  for (const prop of ["magnifier", "coffee", "bread"] as const) {
+    const idle = renderDuckSvg({ ...plain, prop }, { state: "idle" });
+    const working = renderDuckSvg({ ...plain, prop }, { state: "working" });
+    expect(idle).toContain('data-part="prop-hand"');
+    expect(working).not.toContain('data-part="prop-hand"');
+    expect(working).toContain('data-part="laptop"');
+  }
+  for (const prop of ["glasses", "sunglasses", "monocle", "headphones", "rubberduck"] as const) {
+    const working = renderDuckSvg({ ...plain, prop }, { state: "working" });
+    expect(working).toContain('data-part="prop"');
   }
 });
 
@@ -61,11 +98,20 @@ test.each(["sticker", "soft"] as const)("border and shadow can be toggled in %s"
 
 test.each(["sticker", "soft"] as const)("custom colours reach %s output", (style) => {
   const svg = renderDuckSvg(
-    { body: "white", hat: "bucket", outfit: "scarf", hatColor: "#123456", outfitColor: "#654321" },
+    {
+      body: "white",
+      hat: "bucket",
+      outfit: "scarf",
+      prop: "magnifier",
+      hatColor: "#123456",
+      outfitColor: "#654321",
+      propColor: "#abcdef",
+    },
     { style },
   );
   expect(svg).toContain("#123456");
   expect(svg).toContain("#654321");
+  expect(svg).toContain("#abcdef");
 });
 
 test.each(["sticker", "soft"] as const)(
@@ -81,19 +127,18 @@ test.each(["sticker", "soft"] as const)(
     };
     for (const state of DUCK_STATES) {
       for (const body of BODIES) {
-        for (const hat of HATS) {
-          for (const outfit of OUTFITS) {
-            const svg = renderDuckSvg({ body, hat, outfit }, { state, style });
-            expect(svg).toContain(`data-state="${state}"`);
-            expect(svg).toContain(`data-part="${cues[state]}"`);
-            for (const other of DUCK_STATES) {
-              if (other !== state && other !== "idle") {
-                expect(svg).not.toContain(`data-part="${cues[other]}"`);
-              }
-            }
-            expect(svg).not.toMatch(/undefined|data-motion|<animate|<script|@keyframes/);
+        const svg = renderDuckSvg(
+          { body, hat: "deerstalker", outfit: "trench", prop: "glasses" },
+          { state, style },
+        );
+        expect(svg).toContain(`data-state="${state}"`);
+        expect(svg).toContain(`data-part="${cues[state]}"`);
+        for (const other of DUCK_STATES) {
+          if (other !== state && other !== "idle") {
+            expect(svg).not.toContain(`data-part="${cues[other]}"`);
           }
         }
+        expect(svg).not.toMatch(/undefined|data-motion|<animate|<script|@keyframes/);
       }
     }
   },

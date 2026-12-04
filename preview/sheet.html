@@ -2,7 +2,7 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Duckvatar style sheet</title>
+  <title>Duckvatar</title>
   <style>
     * {
       box-sizing: border-box;
@@ -45,7 +45,8 @@
     .soft {
       background: #d8e7dc;
     }
-    .states .deck {
+    .states .deck,
+    .variations .deck {
       grid-template-columns: minmax(0, 1fr);
     }
     .states .ducks {
@@ -54,13 +55,19 @@
     .states figure {
       grid-template-rows: auto 25px auto;
     }
-    .states figcaption {
+    .states figcaption,
+    .variations figcaption {
       text-transform: capitalize;
     }
     .ducks {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px 8px;
+    }
+    .row8 {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 12px 6px;
     }
     figure {
       display: grid;
@@ -90,6 +97,9 @@
       }
       .states .ducks {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .row8 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
   </style>
@@ -302,16 +312,17 @@
                   </g>
                   <g data-edge="outfit">
                     <path
-                      d="M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
-                    />
-                    <path
-                      d="M60 137C81 148 132 151 157 137C161 135 166 141 166 147C166 153 164 157 160 159C134 172 87 167 61 156C55 153 54 142 60 137Z"
+                      d="M62 145C47 153 38 165 38 179C38 198 51 211 76 216C99 222 131 220 151 211C172 201 174 188 170 172C168 161 164 153 157 145C133 156 90 157 62 145Z"
                     />
                   </g>
                   <g data-edge="wing" style="transform-origin: 77px 163px">
                     <path
                       d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
                     />
+                  </g>
+                  <g data-edge="prop-hand" style="transform-origin: 134px 182px">
+                    <path d="M113 196L134 176L141 183L120 203Q114 205 112 201Q111 198 113 196Z" />
+                    <path d="M135.5 165a16.5 16.5 0 1 0 33 0a16.5 16.5 0 1 0 -33 0Z" />
                   </g>
                   <g data-edge="beak">
                     <path
@@ -322,11 +333,15 @@
                     />
                   </g>
                   <g data-edge="hat">
-                    <path d="M90 30C85 23 89 13 97 11C104 7 114 11 116 18C121 26 115 34 107 35Z" />
-                    <path d="M42 77C44 48 58 30 84 25C119 18 152 32 169 62L176 78Z" />
+                    <path d="M28 84C32 71 45 63 62 62L58 80C44 85 33 90 28 84Z" />
                     <path
-                      d="M38 75C53 62 80 55 107 55C133 54 154 58 168 65C176 70 182 78 182 85C182 91 178 94 173 92C155 83 133 78 107 79C81 80 59 85 43 96C34 102 29 83 38 75Z"
+                      d="M144 59C164 60 182 67 190 77C192 81 187 86 177 84C162 80 148 76 136 74Z"
                     />
+                    <path
+                      d="M45 78C46 46 66 25 104 23C141 21 164 40 169 68C144 63 116 63 90 67C70 70 55 74 45 78Z"
+                    />
+                    <path d="M83 68C81 48 92 34 105 34C118 34 126 48 124 65C111 63 96 64 83 68Z" />
+                    <path d="M95 25C92 18 99 16 104 22C109 16 116 18 113 25C108 27 100 27 95 25Z" />
                   </g>
                 </g>
                 <g data-part="tail" style="transform-origin: 58px 160px">
@@ -380,50 +395,69 @@
                 </g>
                 <g data-part="outfit">
                   <path
-                    d="M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
-                    fill="#4f7fbf"
+                    d="M62 145C47 153 38 165 38 179C38 198 51 211 76 216C99 222 131 220 151 211C172 201 174 188 170 172C168 161 164 153 157 145C133 156 90 157 62 145Z"
+                    fill="#b89068"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
-                  <path d="M143.5 151.5L149 151L150.5 178.2L144.8 179Z" fill="#4c72ad" />
+                  <path d="M112 151L141 149L128 175Z" fill="#fff9ee" />
                   <path
-                    d="M122.4 178.5Q136.5 181.2 150.5 178.2L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
-                    fill="#d8dad5"
-                  />
-                  <path
-                    d="M123.5 178.7Q136.5 181.2 149.8 178.4"
-                    fill="none"
+                    d="M93 148L124 152L126 177L98 168L104 160Z"
+                    fill="#9d785f"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
-                    d="M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
-                    fill="none"
+                    d="M154 145L138 150L132 174L154 165L149 158Z"
+                    fill="#9d785f"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
-                    d="M60 137C81 148 132 151 157 137C161 135 166 141 166 147C166 153 164 157 160 159C134 172 87 167 61 156C55 153 54 142 60 137Z"
-                    fill="#4f7fbf"
+                    d="M42 184C72 197 132 198 170 185L170 195C132 207 72 206 44 194Z"
+                    fill="#8e6b5a"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
-                    d="M65 147C89 157 134 160 158 147"
-                    fill="none"
-                    stroke="#4a679d"
-                    stroke-width="2"
-                    stroke-opacity="0.85"
+                    d="M122.5 189H132.5Q135 189 135 191.5V199.5Q135 202 132.5 202H122.5Q120 202 120 199.5V191.5Q120 189 122.5 189Z"
+                    fill="#f0bb45"
+                    stroke="#442c38"
+                    stroke-width="4.6"
                   />
+                  <path d="M109.3 180a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0Z" fill="#8e6b5a" />
+                  <path d="M138.3 179a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0Z" fill="#8e6b5a" />
                 </g>
                 <g data-part="wing" style="transform-origin: 77px 163px">
                   <path
                     d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
-                    fill="#f9e4cf"
+                    fill="#b89068"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path d="M72 184Q78 185 82 181" fill="none" stroke="#442c38" stroke-width="2.2" />
+                </g>
+                <g data-part="prop-hand" style="transform-origin: 134px 182px">
+                  <path
+                    d="M113 196L134 176L141 183L120 203Q114 205 112 201Q111 198 113 196Z"
+                    fill="#9e633d"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M135.5 165a16.5 16.5 0 1 0 33 0a16.5 16.5 0 1 0 -33 0Z"
+                    fill="#e0a943"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path d="M140.5 165a11.5 11.5 0 1 0 23 0a11.5 11.5 0 1 0 -23 0Z" fill="#c8eeff" />
+                  <path
+                    d="M145 159Q149 154 156 155"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-width="2"
+                    stroke-opacity="0.85"
+                  />
                 </g>
                 <g data-part="face">
                   <path d="M74 122a12 7.5 0 1 0 24 0a12 7.5 0 1 0 -24 0Z" fill="#f4a29c" />
@@ -478,41 +512,46 @@
                 </g>
                 <g data-part="hat">
                   <path
-                    d="M90 30C85 23 89 13 97 11C104 7 114 11 116 18C121 26 115 34 107 35Z"
-                    fill="#fff1d8"
+                    d="M28 84C32 71 45 63 62 62L58 80C44 85 33 90 28 84Z"
+                    fill="#77574b"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
-                    d="M42 77C44 48 58 30 84 25C119 18 152 32 169 62L176 78Z"
-                    fill="#d9534f"
+                    d="M144 59C164 60 182 67 190 77C192 81 187 86 177 84C162 80 148 76 136 74Z"
+                    fill="#77574b"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
-                    d="M61 59C64 47 71 39 79 35M88 55C91 45 96 37 101 33M119 53C118 46 116 40 113 36"
+                    d="M45 78C46 46 66 25 104 23C141 21 164 40 169 68C144 63 116 63 90 67C70 70 55 74 45 78Z"
+                    fill="#8a684f"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M73 68C75 49 85 33 102 25M135 64C134 45 123 30 108 24M55 56C82 47 124 45 157 52"
                     fill="none"
-                    stroke="#b3474b"
+                    stroke="#77574b"
                     stroke-width="2"
                     stroke-opacity="0.85"
                   />
                   <path
-                    d="M38 75C53 62 80 55 107 55C133 54 154 58 168 65C176 70 182 78 182 85C182 91 178 94 173 92C155 83 133 78 107 79C81 80 59 85 43 96C34 102 29 83 38 75Z"
-                    fill="#fff1d8"
+                    d="M83 68C81 48 92 34 105 34C118 34 126 48 124 65C111 63 96 64 83 68Z"
+                    fill="#77574b"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
-                    d="M46 79L49 86M60 72L63 79M76 67L78 74M92 64L93 71M108 62V69M124 63V70M140 65L139 72M155 69L153 76M168 75L166 82"
-                    fill="none"
-                    stroke="#d6b598"
-                    stroke-width="2"
-                    stroke-opacity="0.85"
+                    d="M95 25C92 18 99 16 104 22C109 16 116 18 113 25C108 27 100 27 95 25Z"
+                    fill="#fff1d8"
+                    stroke="#442c38"
+                    stroke-width="4.6"
                   />
                 </g>
               </g>
             </svg>
-            <figcaption>Beanie + scarf</figcaption>
+            <figcaption>Duck Detective</figcaption>
           </figure>
           <figure>
             <svg
@@ -551,9 +590,21 @@
                       d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C165 153 169 166 167 180C165 203 145 217 108 217C68 217 40 202 40 176C40 162 49 151 63 144Z"
                     />
                   </g>
+                  <g data-edge="outfit">
+                    <path d="M63 142C86 151 132 151 156 141L152 158C128 168 88 167 66 156Z" />
+                    <path
+                      d="M61 146C48 155 41 168 41 182C41 200 56 213 84 217C108 220 138 218 156 209C170 201 171 186 167 171C164 160 160 151 155 146L138 152L126 174L102 152Z"
+                    />
+                  </g>
                   <g data-edge="wing" style="transform-origin: 77px 163px">
                     <path
                       d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
+                    />
+                  </g>
+                  <g data-edge="prop-hand" style="transform-origin: 134px 182px">
+                    <path d="M118 164H150L145 202Q134 205 123 202Z" />
+                    <path
+                      d="M117.5 157H150.5Q154 157 154 160.5V161.5Q154 165 150.5 165H117.5Q114 165 114 161.5V160.5Q114 157 117.5 157Z"
                     />
                   </g>
                   <g data-edge="beak">
@@ -630,6 +681,30 @@
                     stroke-width="4.6"
                   />
                 </g>
+                <g data-part="outfit">
+                  <path
+                    d="M63 142C86 151 132 151 156 141L152 158C128 168 88 167 66 156Z"
+                    fill="#fff9ee"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M61 146C48 155 41 168 41 182C41 200 56 213 84 217C108 220 138 218 156 209C170 201 171 186 167 171C164 160 160 151 155 146L138 152L126 174L102 152Z"
+                    fill="#8a684f"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M126 174L126 215"
+                    fill="none"
+                    stroke="#76564b"
+                    stroke-width="2"
+                    stroke-opacity="0.85"
+                  />
+                  <path d="M123.2 184a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z" fill="#f0bb45" />
+                  <path d="M123.2 196a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z" fill="#f0bb45" />
+                  <path d="M123.2 207a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z" fill="#f0bb45" />
+                </g>
                 <g data-part="wing" style="transform-origin: 77px 163px">
                   <path
                     d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
@@ -638,6 +713,34 @@
                     stroke-width="4.6"
                   />
                   <path d="M72 184Q78 185 82 181" fill="none" stroke="#442c38" stroke-width="2.2" />
+                </g>
+                <g data-part="prop-hand" style="transform-origin: 134px 182px">
+                  <path
+                    d="M128 151Q126 144 130 140M139 150Q137 143 141 139"
+                    fill="none"
+                    stroke="#b8a99e"
+                    stroke-width="2"
+                    stroke-opacity="0.85"
+                  />
+                  <path
+                    d="M118 164H150L145 202Q134 205 123 202Z"
+                    fill="#fff9ee"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M120 175H148L146.5 191H121.5Z"
+                    fill="#d9534f"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path d="M134 179L138 183L134 187L130 183Z" fill="#ffffff" />
+                  <path
+                    d="M117.5 157H150.5Q154 157 154 160.5V161.5Q154 165 150.5 165H117.5Q114 165 114 161.5V160.5Q114 157 117.5 157Z"
+                    fill="#fff9ee"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
                 </g>
                 <g data-part="face">
                   <path d="M74 122a12 7.5 0 1 0 24 0a12 7.5 0 1 0 -24 0Z" fill="#f4a29c" />
@@ -720,7 +823,7 @@
                 </g>
               </g>
             </svg>
-            <figcaption>Mallard + bucket hat</figcaption>
+            <figcaption>Mallard + bucket + coffee</figcaption>
           </figure>
           <figure>
             <svg
@@ -764,7 +867,7 @@
                       d="M62 145C47 153 38 165 38 179C38 198 51 211 76 216C99 222 131 220 151 211C172 201 174 188 170 172C168 161 164 153 157 145C133 156 90 157 62 145Z"
                     />
                     <path
-                      d="M62 142C85 150 133 151 157 141C161 140 164 146 162 151C156 164 90 170 64 157C58 154 57 145 62 142Z"
+                      d="M58 139C83 152 135 153 160 139C165 143 166 153 159 158C134 171 84 169 59 157C52 153 53 143 58 139Z"
                     />
                   </g>
                   <g data-edge="wing" style="transform-origin: 77px 163px">
@@ -779,6 +882,11 @@
                     <path
                       d="M119 120C122 115 129 116 133 111C139 107 148 107 155 111C160 113 169 110 174 116C181 124 168 133 153 136C139 139 126 137 120 132C116 129 116 124 119 120Z"
                     />
+                  </g>
+                  <g data-edge="prop">
+                    <path d="M53 102C47 62 70 34 108 31C139 29 162 43 170 65" fill="none" />
+                    <path d="M51 109a7 14 0 1 0 14 0a7 14 0 1 0 -14 0Z" />
+                    <path d="M40.5 109a10.5 15.5 0 1 0 21 0a10.5 15.5 0 1 0 -21 0Z" />
                   </g>
                 </g>
                 <g data-part="tail" style="transform-origin: 58px 160px">
@@ -833,32 +941,39 @@
                 <g data-part="outfit">
                   <path
                     d="M62 145C47 153 38 165 38 179C38 198 51 211 76 216C99 222 131 220 151 211C172 201 174 188 170 172C168 161 164 153 157 145C133 156 90 157 62 145Z"
-                    fill="#5aa9a3"
+                    fill="#4f9b96"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
-                    d="M45 193C65 205 117 212 160 194C160 204 149 211 132 215C103 221 58 216 48 204Z"
-                    fill="#538c8d"
+                    d="M45 196C68 208 118 213 160 197C159 206 149 212 132 216C103 221 59 216 48 206Z"
+                    fill="#4b8183"
                   />
                   <path
-                    d="M62 142C85 150 133 151 157 141C161 140 164 146 162 151C156 164 90 170 64 157C58 154 57 145 62 142Z"
-                    fill="#ffe1a0"
+                    d="M100 183H147L153 203Q124 209 94 203Z"
+                    fill="#4b8183"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
-                    d="M62 202L64 206M76 206L78 211M91 209L92 214M107 210V215M123 208V213M138 205L137 210M151 200L149 204"
+                    d="M58 139C83 152 135 153 160 139C165 143 166 153 159 158C134 171 84 169 59 157C52 153 53 143 58 139Z"
+                    fill="#4b8183"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M112 162Q111 173 113 180M136 161Q138 172 136 179"
                     fill="none"
-                    stroke="#528689"
-                    stroke-width="2"
-                    stroke-opacity="0.85"
+                    stroke="#fff9ee"
+                    stroke-width="3.2"
                   />
+                  <path d="M110.6 181a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="#fff9ee" />
+                  <path d="M133.6 180a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z" fill="#fff9ee" />
                 </g>
                 <g data-part="wing" style="transform-origin: 77px 163px">
                   <path
                     d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
-                    fill="#5aa9a3"
+                    fill="#4f9b96"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
@@ -915,255 +1030,36 @@
                     fill="#a95d45"
                   />
                 </g>
-              </g>
-            </svg>
-            <figcaption>Yellow + sweater</figcaption>
-          </figure>
-          <figure>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="-8 -19 224 267"
-              width="172"
-              height="205"
-              stroke-linejoin="round"
-              stroke-linecap="round"
-              data-state="idle"
-              role="img"
-              aria-label="idle duck"
-            >
-              <g data-part="shadow" style="transform-origin: 99px 231px">
-                <ellipse cx="99" cy="231" rx="69" ry="8" fill="#442c38" opacity="0.18" />
-              </g>
-              <g data-part="duck" style="transform-origin: 104px 226px">
-                <g data-part="sticker" fill="#fffdf4" stroke="#fffdf4" stroke-width="17.6">
-                  <g data-edge="tail" style="transform-origin: 58px 160px">
-                    <path
-                      d="M63 171C45 174 25 163 19 145C16 137 21 134 28 137L36 142C33 135 38 132 43 136C54 143 64 155 69 165Z"
-                    />
-                  </g>
-                  <g data-edge="feet">
-                    <path
-                      d="M115 209C117 215 131 215 139 219C146 223 145 230 139 231L112 232C106 231 104 227 106 222L109 210Z"
-                    />
-                  </g>
-                  <g data-edge="foot-near" style="transform-origin: 79px 213px">
-                    <path
-                      d="M85 208C88 215 99 216 105 221C110 226 106 232 99 232L73 232C65 232 62 225 68 220L75 216L77 208Z"
-                    />
-                  </g>
-                  <g data-edge="body">
-                    <path
-                      d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C165 153 169 166 167 180C165 203 145 217 108 217C68 217 40 202 40 176C40 162 49 151 63 144Z"
-                    />
-                  </g>
-                  <g data-edge="outfit">
-                    <path
-                      d="M62 145C47 153 38 165 38 179C38 198 51 211 76 216C99 222 131 220 151 211C172 201 174 188 170 172C168 161 164 153 157 145C133 156 90 157 62 145Z"
-                    />
-                    <path
-                      d="M62 142C85 150 133 151 157 141C161 140 164 146 162 151C156 164 90 170 64 157C58 154 57 145 62 142Z"
-                    />
-                  </g>
-                  <g data-edge="wing" style="transform-origin: 77px 163px">
-                    <path
-                      d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
-                    />
-                  </g>
-                  <g data-edge="beak">
-                    <path
-                      d="M119 122C126 121 136 121 147 119C156 118 166 114 172 116C176 121 171 133 164 137C154 144 139 146 128 141C122 138 118 133 119 122Z"
-                    />
-                    <path
-                      d="M119 120C122 115 129 116 133 111C139 107 148 107 155 111C160 113 169 110 174 116C181 124 168 133 153 136C139 139 126 137 120 132C116 129 116 124 119 120Z"
-                    />
-                  </g>
-                  <g data-edge="hat">
-                    <path d="M90 30C85 23 89 13 97 11C104 7 114 11 116 18C121 26 115 34 107 35Z" />
-                    <path d="M42 77C44 48 58 30 84 25C119 18 152 32 169 62L176 78Z" />
-                    <path
-                      d="M38 75C53 62 80 55 107 55C133 54 154 58 168 65C176 70 182 78 182 85C182 91 178 94 173 92C155 83 133 78 107 79C81 80 59 85 43 96C34 102 29 83 38 75Z"
-                    />
-                  </g>
-                </g>
-                <g data-part="tail" style="transform-origin: 58px 160px">
+                <g data-part="prop">
                   <path
-                    d="M63 171C45 174 25 163 19 145C16 137 21 134 28 137L36 142C33 135 38 132 43 136C54 143 64 155 69 165Z"
-                    fill="#ac8065"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                </g>
-                <g data-part="feet">
-                  <path
-                    d="M115 209C117 215 131 215 139 219C146 223 145 230 139 231L112 232C106 231 104 227 106 222L109 210Z"
-                    fill="#f5a04d"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                  <path
-                    d="M125 223Q129 224 130 228"
+                    d="M53 102C47 62 70 34 108 31C139 29 162 43 170 65"
                     fill="none"
                     stroke="#442c38"
-                    stroke-width="2.2"
-                  />
-                </g>
-                <g data-part="foot-near" style="transform-origin: 79px 213px">
-                  <path
-                    d="M85 208C88 215 99 216 105 221C110 226 106 232 99 232L73 232C65 232 62 225 68 220L75 216L77 208Z"
-                    fill="#f5a04d"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                  <path d="M87 224Q91 225 92 228" fill="none" stroke="#442c38" stroke-width="2.2" />
-                </g>
-                <g data-part="body">
-                  <path
-                    d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C165 153 169 166 167 180C165 203 145 217 108 217C68 217 40 202 40 176C40 162 49 151 63 144Z"
-                    fill="#dac1a5"
-                    stroke="#442c38"
-                    stroke-width="4.6"
+                    stroke-width="8.4"
                   />
                   <path
-                    d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C146 159 126 164 101 162C84 161 69 155 61 148L63 144Z"
-                    fill="#fffaf0"
-                  />
-                  <path
-                    d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C144 153 126 156 103 154C86 153 72 150 63 144Z"
-                    fill="#378d74"
-                  />
-                  <path
-                    d="M42 172C46 196 76 205 111 205C135 205 155 199 164 187C157 205 138 217 108 217C68 217 40 202 40 176Z"
-                    fill="#bba086"
-                  />
-                  <path
-                    d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C165 153 169 166 167 180C165 203 145 217 108 217C68 217 40 202 40 176C40 162 49 151 63 144Z"
+                    d="M53 102C47 62 70 34 108 31C139 29 162 43 170 65"
                     fill="none"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                </g>
-                <g data-part="outfit">
-                  <path
-                    d="M62 145C47 153 38 165 38 179C38 198 51 211 76 216C99 222 131 220 151 211C172 201 174 188 170 172C168 161 164 153 157 145C133 156 90 157 62 145Z"
-                    fill="#c9603f"
-                    stroke="#442c38"
-                    stroke-width="4.6"
+                    stroke="#d9534f"
+                    stroke-width="4"
                   />
                   <path
-                    d="M45 193C65 205 117 212 160 194C160 204 149 211 132 215C103 221 58 216 48 204Z"
-                    fill="#aa533f"
-                  />
-                  <path
-                    d="M62 142C85 150 133 151 157 141C161 140 164 146 162 151C156 164 90 170 64 157C58 154 57 145 62 142Z"
-                    fill="#ffe1a0"
+                    d="M51 109a7 14 0 1 0 14 0a7 14 0 1 0 -14 0Z"
+                    fill="#535866"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
-                    d="M62 202L64 206M76 206L78 211M91 209L92 214M107 210V215M123 208V213M138 205L137 210M151 200L149 204"
-                    fill="none"
-                    stroke="#a4503f"
-                    stroke-width="2"
-                    stroke-opacity="0.85"
-                  />
-                </g>
-                <g data-part="wing" style="transform-origin: 77px 163px">
-                  <path
-                    d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
-                    fill="#c9603f"
+                    d="M40.5 109a10.5 15.5 0 1 0 21 0a10.5 15.5 0 1 0 -21 0Z"
+                    fill="#d9534f"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
-                  <path d="M72 184Q78 185 82 181" fill="none" stroke="#442c38" stroke-width="2.2" />
-                </g>
-                <g data-part="face">
-                  <path d="M74 122a12 7.5 0 1 0 24 0a12 7.5 0 1 0 -24 0Z" fill="#f4a29c" />
-                  <path d="M163.9 109a4.1 3.2 0 1 0 8.2 0a4.1 3.2 0 1 0 -8.2 0Z" fill="#f4a29c" />
-                </g>
-                <g data-part="eye-near" style="transform-origin: 107px 104px">
-                  <path
-                    d="M97.3 104a9.7 12.7 0 1 0 19.4 0a9.7 12.7 0 1 0 -19.4 0Z"
-                    fill="#442c38"
-                  />
-                  <g data-part="gaze-near" style="transform-origin: 107px 104px">
-                    <path d="M100.3 99.4a3.5 3.9 0 1 0 7 0a3.5 3.9 0 1 0 -7 0Z" fill="#ffffff" />
-                  </g>
-                </g>
-                <g data-part="eye-far" style="transform-origin: 150px 98px">
-                  <path
-                    d="M142.3 97.9a7.7 9.4 0 1 0 15.4 0a7.7 9.4 0 1 0 -15.4 0Z"
-                    fill="#442c38"
-                  />
-                  <g data-part="gaze-far" style="transform-origin: 150px 98px">
-                    <path
-                      d="M144.6 94.4a2.8 3.1 0 1 0 5.6 0a2.8 3.1 0 1 0 -5.6 0Z"
-                      fill="#ffffff"
-                    />
-                  </g>
-                </g>
-                <g data-part="beak">
-                  <path
-                    d="M119 122C126 121 136 121 147 119C156 118 166 114 172 116C176 121 171 133 164 137C154 144 139 146 128 141C122 138 118 133 119 122Z"
-                    fill="#eb8440"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                  <path
-                    d="M119 120C122 115 129 116 133 111C139 107 148 107 155 111C160 113 169 110 174 116C181 124 168 133 153 136C139 139 126 137 120 132C116 129 116 124 119 120Z"
-                    fill="#ffac57"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                  <path
-                    d="M122 123C124 119 130 118 135 118C139 118 138 121 135 122L125 126C123 127 121 126 122 123Z"
-                    fill="none"
-                  />
-                  <path
-                    d="M136.75 114.8a2.25 1.55 0 1 0 4.5 0a2.25 1.55 0 1 0 -4.5 0Z"
-                    fill="#a95d45"
-                  />
-                  <path
-                    d="M149.89999999999998 113.5a1.8 1.25 0 1 0 3.6 0a1.8 1.25 0 1 0 -3.6 0Z"
-                    fill="#a95d45"
-                  />
-                </g>
-                <g data-part="hat">
-                  <path
-                    d="M90 30C85 23 89 13 97 11C104 7 114 11 116 18C121 26 115 34 107 35Z"
-                    fill="#fff1d8"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                  <path
-                    d="M42 77C44 48 58 30 84 25C119 18 152 32 169 62L176 78Z"
-                    fill="#4f7fbf"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                  <path
-                    d="M61 59C64 47 71 39 79 35M88 55C91 45 96 37 101 33M119 53C118 46 116 40 113 36"
-                    fill="none"
-                    stroke="#4a69a0"
-                    stroke-width="2"
-                    stroke-opacity="0.85"
-                  />
-                  <path
-                    d="M38 75C53 62 80 55 107 55C133 54 154 58 168 65C176 70 182 78 182 85C182 91 178 94 173 92C155 83 133 78 107 79C81 80 59 85 43 96C34 102 29 83 38 75Z"
-                    fill="#fff1d8"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                  <path
-                    d="M46 79L49 86M60 72L63 79M76 67L78 74M92 64L93 71M108 62V69M124 63V70M140 65L139 72M155 69L153 76M168 75L166 82"
-                    fill="none"
-                    stroke="#d6b598"
-                    stroke-width="2"
-                    stroke-opacity="0.85"
-                  />
+                  <path d="M44.8 109a4.2 6.2 0 1 0 8.4 0a4.2 6.2 0 1 0 -8.4 0Z" fill="#eeac9c" />
                 </g>
               </g>
             </svg>
-            <figcaption>Mallard + sweater + beanie</figcaption>
+            <figcaption>Yellow + hoodie + headphones</figcaption>
           </figure>
           <figure>
             <svg
@@ -1225,17 +1121,18 @@
                   </g>
                   <g data-edge="hat">
                     <path
-                      d="M38 72C52 58 79 50 106 49C137 48 165 54 177 66C183 71 188 77 186 83C184 90 173 93 159 89C139 84 125 82 104 84C83 86 62 91 46 97C38 100 29 99 28 93C26 87 30 80 38 72Z"
+                      d="M24 85C34 70 68 58 106 55C144 52 178 58 190 70C195 76 190 83 177 83C155 76 130 74 102 77C74 80 48 87 33 93C25 96 20 90 24 85Z"
                     />
                     <path
-                      d="M53 72C53 62 55 46 59 40C65 31 83 25 104 24C124 23 139 26 146 32C152 37 157 54 159 64C137 60 117 60 98 62C80 64 67 67 53 72Z"
+                      d="M54 74L60 36C62 27 78 24 96 27C103 29 109 29 116 25C132 21 147 26 151 36L159 66C136 62 115 62 96 65C78 67 64 70 54 74Z"
                     />
+                    <path d="M55 64C78 56 126 51 157 57L159 67C128 61 80 65 54 74Z" />
                   </g>
                 </g>
                 <g data-part="tail" style="transform-origin: 58px 160px">
                   <path
                     d="M63 171C45 174 25 163 19 145C16 137 21 134 28 137L36 142C33 135 38 132 43 136C54 143 64 155 69 165Z"
-                    fill="#ffcb53"
+                    fill="#7d5039"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
@@ -1266,13 +1163,17 @@
                 <g data-part="body">
                   <path
                     d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C165 153 169 166 167 180C165 203 145 217 108 217C68 217 40 202 40 176C40 162 49 151 63 144Z"
-                    fill="#ffd55e"
+                    fill="#a87b5c"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
                   <path
+                    d="M90 152C112 158 143 155 161 148C167 163 167 185 155 201C140 211 116 213 98 205C88 195 85 174 90 152Z"
+                    fill="#ead1b5"
+                  />
+                  <path
                     d="M42 172C46 196 76 205 111 205C135 205 155 199 164 187C157 205 138 217 108 217C68 217 40 202 40 176Z"
-                    fill="#f3b64a"
+                    fill="#805339"
                   />
                   <path
                     d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C165 153 169 166 167 180C165 203 145 217 108 217C68 217 40 202 40 176C40 162 49 151 63 144Z"
@@ -1322,7 +1223,7 @@
                 <g data-part="wing" style="transform-origin: 77px 163px">
                   <path
                     d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
-                    fill="#ffcb53"
+                    fill="#7d5039"
                     stroke="#442c38"
                     stroke-width="4.6"
                   />
@@ -1379,37 +1280,297 @@
                     fill="#a95d45"
                   />
                 </g>
-                <g data-part="hat">
+                <g data-part="prop">
+                  <path d="M93 111Q86 126 84 146" fill="none" stroke="#f0bb45" stroke-width="3.2" />
                   <path
-                    d="M38 72C52 58 79 50 106 49C137 48 165 54 177 66C183 71 188 77 186 83C184 90 173 93 159 89C139 84 125 82 104 84C83 86 62 91 46 97C38 100 29 99 28 93C26 87 30 80 38 72Z"
-                    fill="#7d6bb3"
-                    stroke="#442c38"
-                    stroke-width="4.6"
+                    d="M91.8 104a15.2 16.2 0 1 0 30.4 0a15.2 16.2 0 1 0 -30.4 0Z"
+                    fill="#d6f4ff"
+                    fill-opacity="0.3"
+                    stroke="#f0bb45"
+                    stroke-width="3.4"
                   />
                   <path
-                    d="M53 72C53 62 55 46 59 40C65 31 83 25 104 24C124 23 139 26 146 32C152 37 157 54 159 64C137 60 117 60 98 62C80 64 67 67 53 72Z"
-                    fill="#7d6bb3"
-                    stroke="#442c38"
-                    stroke-width="4.6"
-                  />
-                  <path
-                    d="M58 60C82 51 122 47 152 53"
+                    d="M98 96L104 92"
                     fill="none"
-                    stroke="#6d5a97"
+                    stroke="#ffffff"
                     stroke-width="2"
                     stroke-opacity="0.85"
                   />
+                </g>
+                <g data-part="hat">
                   <path
-                    d="M40 86C67 74 99 70 122 70C142 70 161 73 176 80"
+                    d="M24 85C34 70 68 58 106 55C144 52 178 58 190 70C195 76 190 83 177 83C155 76 130 74 102 77C74 80 48 87 33 93C25 96 20 90 24 85Z"
+                    fill="#535866"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M54 74L60 36C62 27 78 24 96 27C103 29 109 29 116 25C132 21 147 26 151 36L159 66C136 62 115 62 96 65C78 67 64 70 54 74Z"
+                    fill="#535866"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M55 64C78 56 126 51 157 57L159 67C128 61 80 65 54 74Z"
+                    fill="#4d4b5c"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M76 34C92 38 116 37 134 32"
                     fill="none"
-                    stroke="#6d5a97"
+                    stroke="#4d4b5c"
                     stroke-width="2"
                     stroke-opacity="0.85"
                   />
                 </g>
               </g>
             </svg>
-            <figcaption>Yellow + scarf + bucket</figcaption>
+            <figcaption>Brown + fedora + scarf + monocle</figcaption>
+          </figure>
+          <figure>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="-8 -19 224 267"
+              width="172"
+              height="205"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              data-state="idle"
+              role="img"
+              aria-label="idle duck"
+            >
+              <g data-part="shadow" style="transform-origin: 99px 231px">
+                <ellipse cx="99" cy="231" rx="69" ry="8" fill="#442c38" opacity="0.18" />
+              </g>
+              <g data-part="duck" style="transform-origin: 104px 226px">
+                <g data-part="sticker" fill="#fffdf4" stroke="#fffdf4" stroke-width="17.6">
+                  <g data-edge="tail" style="transform-origin: 58px 160px">
+                    <path
+                      d="M63 171C45 174 25 163 19 145C16 137 21 134 28 137L36 142C33 135 38 132 43 136C54 143 64 155 69 165Z"
+                    />
+                  </g>
+                  <g data-edge="feet">
+                    <path
+                      d="M115 209C117 215 131 215 139 219C146 223 145 230 139 231L112 232C106 231 104 227 106 222L109 210Z"
+                    />
+                  </g>
+                  <g data-edge="foot-near" style="transform-origin: 79px 213px">
+                    <path
+                      d="M85 208C88 215 99 216 105 221C110 226 106 232 99 232L73 232C65 232 62 225 68 220L75 216L77 208Z"
+                    />
+                  </g>
+                  <g data-edge="body">
+                    <path
+                      d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C165 153 169 166 167 180C165 203 145 217 108 217C68 217 40 202 40 176C40 162 49 151 63 144Z"
+                    />
+                  </g>
+                  <g data-edge="outfit">
+                    <path d="M123 154L103 144Q98 142 97 148L97 162Q98 168 104 165L123 158Z" />
+                    <path d="M130 154L149 143Q154 140 155 146L155 159Q154 165 149 163L130 158Z" />
+                    <path d="M120.3 156a6.2 6.6 0 1 0 12.4 0a6.2 6.6 0 1 0 -12.4 0Z" />
+                  </g>
+                  <g data-edge="wing" style="transform-origin: 77px 163px">
+                    <path
+                      d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
+                    />
+                  </g>
+                  <g data-edge="prop-hand" style="transform-origin: 134px 182px">
+                    <path
+                      d="M116 174C111 167 115 158 125 158C131 157 137 157 143 158C153 158 157 167 152 174L151 196Q151 202 144 202H124Q117 202 117 196Z"
+                    />
+                  </g>
+                  <g data-edge="beak">
+                    <path
+                      d="M119 122C126 121 136 121 147 119C156 118 166 114 172 116C176 121 171 133 164 137C154 144 139 146 128 141C122 138 118 133 119 122Z"
+                    />
+                    <path
+                      d="M119 120C122 115 129 116 133 111C139 107 148 107 155 111C160 113 169 110 174 116C181 124 168 133 153 136C139 139 126 137 120 132C116 129 116 124 119 120Z"
+                    />
+                  </g>
+                  <g data-edge="hat">
+                    <path
+                      d="M50 66C38 56 36 38 48 28C54 14 73 8 90 14C100 5 122 5 132 14C149 10 166 19 169 34C178 44 174 58 162 66Z"
+                    />
+                    <path d="M47 64C76 55 134 54 165 62L168 78C136 69 78 70 46 81Z" />
+                  </g>
+                </g>
+                <g data-part="tail" style="transform-origin: 58px 160px">
+                  <path
+                    d="M63 171C45 174 25 163 19 145C16 137 21 134 28 137L36 142C33 135 38 132 43 136C54 143 64 155 69 165Z"
+                    fill="#f9e4cf"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                </g>
+                <g data-part="feet">
+                  <path
+                    d="M115 209C117 215 131 215 139 219C146 223 145 230 139 231L112 232C106 231 104 227 106 222L109 210Z"
+                    fill="#f5a04d"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M125 223Q129 224 130 228"
+                    fill="none"
+                    stroke="#442c38"
+                    stroke-width="2.2"
+                  />
+                </g>
+                <g data-part="foot-near" style="transform-origin: 79px 213px">
+                  <path
+                    d="M85 208C88 215 99 216 105 221C110 226 106 232 99 232L73 232C65 232 62 225 68 220L75 216L77 208Z"
+                    fill="#f5a04d"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path d="M87 224Q91 225 92 228" fill="none" stroke="#442c38" stroke-width="2.2" />
+                </g>
+                <g data-part="body">
+                  <path
+                    d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C165 153 169 166 167 180C165 203 145 217 108 217C68 217 40 202 40 176C40 162 49 151 63 144Z"
+                    fill="#fff0d9"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M42 172C46 196 76 205 111 205C135 205 155 199 164 187C157 205 138 217 108 217C68 217 40 202 40 176Z"
+                    fill="#efdbca"
+                  />
+                  <path
+                    d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C165 153 169 166 167 180C165 203 145 217 108 217C68 217 40 202 40 176C40 162 49 151 63 144Z"
+                    fill="none"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                </g>
+                <g data-part="outfit">
+                  <path
+                    d="M123 154L103 144Q98 142 97 148L97 162Q98 168 104 165L123 158Z"
+                    fill="#4f7fbf"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M130 154L149 143Q154 140 155 146L155 159Q154 165 149 163L130 158Z"
+                    fill="#4f7fbf"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M105 155L116 156M137 155L147 153"
+                    fill="none"
+                    stroke="#4a679d"
+                    stroke-width="2"
+                    stroke-opacity="0.85"
+                  />
+                  <path
+                    d="M120.3 156a6.2 6.6 0 1 0 12.4 0a6.2 6.6 0 1 0 -12.4 0Z"
+                    fill="#4b6ba3"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                </g>
+                <g data-part="wing" style="transform-origin: 77px 163px">
+                  <path
+                    d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
+                    fill="#f9e4cf"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path d="M72 184Q78 185 82 181" fill="none" stroke="#442c38" stroke-width="2.2" />
+                </g>
+                <g data-part="prop-hand" style="transform-origin: 134px 182px">
+                  <path
+                    d="M116 174C111 167 115 158 125 158C131 157 137 157 143 158C153 158 157 167 152 174L151 196Q151 202 144 202H124Q117 202 117 196Z"
+                    fill="#c77f3d"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M121 175C118 170 120 164 127 164H141C148 164 150 170 147 175L146 194Q146 197 142 197H126Q122 197 122 194Z"
+                    fill="#fff0cd"
+                  />
+                  <path
+                    d="M130.5 174H137.5Q140 174 140 176.5V182.5Q140 185 137.5 185H130.5Q128 185 128 182.5V176.5Q128 174 130.5 174Z"
+                    fill="#f0bb45"
+                  />
+                </g>
+                <g data-part="face">
+                  <path d="M74 122a12 7.5 0 1 0 24 0a12 7.5 0 1 0 -24 0Z" fill="#f4a29c" />
+                  <path d="M163.9 109a4.1 3.2 0 1 0 8.2 0a4.1 3.2 0 1 0 -8.2 0Z" fill="#f4a29c" />
+                </g>
+                <g data-part="eye-near" style="transform-origin: 107px 104px">
+                  <path
+                    d="M97.3 104a9.7 12.7 0 1 0 19.4 0a9.7 12.7 0 1 0 -19.4 0Z"
+                    fill="#442c38"
+                  />
+                  <g data-part="gaze-near" style="transform-origin: 107px 104px">
+                    <path d="M100.3 99.4a3.5 3.9 0 1 0 7 0a3.5 3.9 0 1 0 -7 0Z" fill="#ffffff" />
+                  </g>
+                </g>
+                <g data-part="eye-far" style="transform-origin: 150px 98px">
+                  <path
+                    d="M142.3 97.9a7.7 9.4 0 1 0 15.4 0a7.7 9.4 0 1 0 -15.4 0Z"
+                    fill="#442c38"
+                  />
+                  <g data-part="gaze-far" style="transform-origin: 150px 98px">
+                    <path
+                      d="M144.6 94.4a2.8 3.1 0 1 0 5.6 0a2.8 3.1 0 1 0 -5.6 0Z"
+                      fill="#ffffff"
+                    />
+                  </g>
+                </g>
+                <g data-part="beak">
+                  <path
+                    d="M119 122C126 121 136 121 147 119C156 118 166 114 172 116C176 121 171 133 164 137C154 144 139 146 128 141C122 138 118 133 119 122Z"
+                    fill="#eb8440"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M119 120C122 115 129 116 133 111C139 107 148 107 155 111C160 113 169 110 174 116C181 124 168 133 153 136C139 139 126 137 120 132C116 129 116 124 119 120Z"
+                    fill="#ffac57"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M122 123C124 119 130 118 135 118C139 118 138 121 135 122L125 126C123 127 121 126 122 123Z"
+                    fill="none"
+                  />
+                  <path
+                    d="M136.75 114.8a2.25 1.55 0 1 0 4.5 0a2.25 1.55 0 1 0 -4.5 0Z"
+                    fill="#a95d45"
+                  />
+                  <path
+                    d="M149.89999999999998 113.5a1.8 1.25 0 1 0 3.6 0a1.8 1.25 0 1 0 -3.6 0Z"
+                    fill="#a95d45"
+                  />
+                </g>
+                <g data-part="hat">
+                  <path
+                    d="M50 66C38 56 36 38 48 28C54 14 73 8 90 14C100 5 122 5 132 14C149 10 166 19 169 34C178 44 174 58 162 66Z"
+                    fill="#fffaf0"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                  <path
+                    d="M72 56C70 43 72 33 76 26M105 54V22M138 55C140 42 138 33 134 26"
+                    fill="none"
+                    stroke="#d6b598"
+                    stroke-width="2"
+                    stroke-opacity="0.85"
+                  />
+                  <path
+                    d="M47 64C76 55 134 54 165 62L168 78C136 69 78 70 46 81Z"
+                    fill="#d9534f"
+                    stroke="#442c38"
+                    stroke-width="4.6"
+                  />
+                </g>
+              </g>
+            </svg>
+            <figcaption>White + chef + bowtie + bread</figcaption>
           </figure>
         </div>
       </section>
@@ -1648,50 +1809,84 @@
                   <stop offset="100%" stop-color="#dcba96" />
                 </radialGradient>
                 <radialGradient id="dv-duck-2-7" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#acbdce" />
-                  <stop offset="50%" stop-color="#4f7fbf" />
-                  <stop offset="100%" stop-color="#475788" />
+                  <stop offset="0%" stop-color="#dec5a5" />
+                  <stop offset="50%" stop-color="#b89068" />
+                  <stop offset="100%" stop-color="#836156" />
                 </radialGradient>
                 <linearGradient id="dv-duck-2-8" x2="28%" y2="100%">
-                  <stop offset="0%" stop-color="#eae6d8" />
-                  <stop offset="50%" stop-color="#ced3d3" />
-                  <stop offset="100%" stop-color="#abbcce" />
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="50%" stop-color="#f6ebd9" />
+                  <stop offset="100%" stop-color="#d6c3ad" />
                 </linearGradient>
-                <radialGradient id="dv-duck-2-9" cx="50%" cy="50%" r="50%">
+                <linearGradient id="dv-duck-2-9" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#c5a37e" />
+                  <stop offset="50%" stop-color="#b89068" />
+                  <stop offset="100%" stop-color="#816056" />
+                </linearGradient>
+                <linearGradient id="dv-duck-2-10" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#a27c60" />
+                  <stop offset="50%" stop-color="#8b6959" />
+                  <stop offset="100%" stop-color="#735350" />
+                </linearGradient>
+                <linearGradient id="dv-duck-2-11" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0a6" />
+                  <stop offset="50%" stop-color="#f0bb45" />
+                  <stop offset="100%" stop-color="#b87924" />
+                </linearGradient>
+                <radialGradient id="dv-duck-2-12" cx="33%" cy="24%" r="78%">
+                  <stop offset="0%" stop-color="#e0c9aa" />
+                  <stop offset="50%" stop-color="#b89068" />
+                  <stop offset="100%" stop-color="#846256" />
+                </radialGradient>
+                <linearGradient id="dv-duck-2-13" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#c7885a" />
+                  <stop offset="100%" stop-color="#8d5432" />
+                </linearGradient>
+                <radialGradient id="dv-duck-2-14" cx="33%" cy="24%" r="78%">
+                  <stop offset="0%" stop-color="#f0cf8f" />
+                  <stop offset="50%" stop-color="#e0a943" />
+                  <stop offset="100%" stop-color="#9b7141" />
+                </radialGradient>
+                <radialGradient id="dv-duck-2-15" cx="33%" cy="24%" r="78%">
+                  <stop offset="0%" stop-color="#f0fbff" />
+                  <stop offset="50%" stop-color="#a7e3ff" />
+                  <stop offset="100%" stop-color="#7ac8f0" />
+                </radialGradient>
+                <radialGradient id="dv-duck-2-16" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#f3a08e" />
                   <stop offset="25%" stop-color="#f3a08e" />
                   <stop offset="100%" stop-color="#f3a08e" stop-opacity="0" />
                 </radialGradient>
-                <radialGradient id="dv-duck-2-10" cx="36%" cy="26%" r="72%">
+                <radialGradient id="dv-duck-2-17" cx="36%" cy="26%" r="72%">
                   <stop offset="0%" stop-color="#634136" />
                   <stop offset="50%" stop-color="#372321" />
                   <stop offset="100%" stop-color="#1d1414" />
                 </radialGradient>
-                <linearGradient id="dv-duck-2-11" x2="28%" y2="100%">
+                <linearGradient id="dv-duck-2-18" x2="28%" y2="100%">
                   <stop offset="0%" stop-color="#d17b2e" />
                   <stop offset="50%" stop-color="#ed963d" />
                   <stop offset="100%" stop-color="#b6581f" />
                 </linearGradient>
-                <radialGradient id="dv-duck-2-12" cx="39%" cy="15%" r="92%">
+                <radialGradient id="dv-duck-2-19" cx="39%" cy="15%" r="92%">
                   <stop offset="0%" stop-color="#ffeb9c" />
                   <stop offset="50%" stop-color="#ffb43f" />
                   <stop offset="100%" stop-color="#db7525" />
                 </radialGradient>
-                <radialGradient id="dv-duck-2-13" cx="45%" cy="20%" r="67%">
+                <radialGradient id="dv-duck-2-20" cx="45%" cy="20%" r="67%">
                   <stop offset="0%" stop-color="#ffefb7" />
                   <stop offset="100%" stop-color="#ffefb7" stop-opacity="0" />
                 </radialGradient>
-                <radialGradient id="dv-duck-2-14" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#fffae8" />
-                  <stop offset="50%" stop-color="#ebd3b0" />
-                  <stop offset="100%" stop-color="#ac866e" />
+                <linearGradient id="dv-duck-2-21" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#8a684f" />
+                  <stop offset="50%" stop-color="#73534a" />
+                  <stop offset="100%" stop-color="#614446" />
+                </linearGradient>
+                <radialGradient id="dv-duck-2-22" cx="33%" cy="24%" r="78%">
+                  <stop offset="0%" stop-color="#cfbba2" />
+                  <stop offset="50%" stop-color="#8a684f" />
+                  <stop offset="100%" stop-color="#674947" />
                 </radialGradient>
-                <radialGradient id="dv-duck-2-15" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#efb2a2" />
-                  <stop offset="50%" stop-color="#d9534f" />
-                  <stop offset="100%" stop-color="#923d47" />
-                </radialGradient>
-                <linearGradient id="dv-duck-2-16" x2="28%" y2="100%">
+                <linearGradient id="dv-duck-2-23" x2="28%" y2="100%">
                   <stop offset="0%" stop-color="#fff8e5" />
                   <stop offset="50%" stop-color="#f9e4c6" />
                   <stop offset="100%" stop-color="#c29c7d" />
@@ -1749,35 +1944,33 @@
                 </g>
                 <g data-part="outfit">
                   <path
-                    d="M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
+                    d="M62 145C47 153 38 165 38 179C38 198 51 211 76 216C99 222 131 220 151 211C172 201 174 188 170 172C168 161 164 153 157 145C133 156 90 157 62 145Z"
                     fill="url(#dv-duck-2-7)"
                   />
-                  <path d="M143.5 151.5L149 151L150.5 178.2L144.8 179Z" fill="#4b6da5" />
+                  <path d="M112 151L141 149L128 175Z" fill="url(#dv-duck-2-8)" />
+                  <path d="M93 148L124 152L126 177L98 168L104 160Z" fill="url(#dv-duck-2-9)" />
+                  <path d="M154 145L138 150L132 174L154 165L149 158Z" fill="url(#dv-duck-2-9)" />
                   <path
-                    d="M122.4 178.5Q136.5 181.2 150.5 178.2L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
-                    fill="url(#dv-duck-2-8)"
-                  />
-                  <path d="M123.5 178.7Q136.5 181.2 149.8 178.4" fill="none" />
-                  <path
-                    d="M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
-                    fill="none"
+                    d="M42 184C72 197 132 198 170 185L170 195C132 207 72 206 44 194Z"
+                    fill="url(#dv-duck-2-10)"
                   />
                   <path
-                    d="M60 137C81 148 132 151 157 137C161 135 166 141 166 147C166 153 164 157 160 159C134 172 87 167 61 156C55 153 54 142 60 137Z"
-                    fill="url(#dv-duck-2-7)"
+                    d="M122.5 189H132.5Q135 189 135 191.5V199.5Q135 202 132.5 202H122.5Q120 202 120 199.5V191.5Q120 189 122.5 189Z"
+                    fill="url(#dv-duck-2-11)"
                   />
                   <path
-                    d="M65 147C89 157 134 160 158 147"
-                    fill="none"
-                    stroke="#485e91"
-                    stroke-width="1.6"
-                    stroke-opacity="0.48"
+                    d="M109.3 180a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0Z"
+                    fill="url(#dv-duck-2-10)"
+                  />
+                  <path
+                    d="M138.3 179a2.7 2.7 0 1 0 5.4 0a2.7 2.7 0 1 0 -5.4 0Z"
+                    fill="url(#dv-duck-2-10)"
                   />
                 </g>
                 <g data-part="wing" style="transform-origin: 77px 163px">
                   <path
                     d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
-                    fill="url(#dv-duck-2-2)"
+                    fill="url(#dv-duck-2-12)"
                   />
                   <path
                     d="M72 184Q78 185 82 181"
@@ -1787,20 +1980,41 @@
                     stroke-opacity="0.34"
                   />
                 </g>
+                <g data-part="prop-hand" style="transform-origin: 134px 182px">
+                  <path
+                    d="M113 196L134 176L141 183L120 203Q114 205 112 201Q111 198 113 196Z"
+                    fill="url(#dv-duck-2-13)"
+                  />
+                  <path
+                    d="M135.5 165a16.5 16.5 0 1 0 33 0a16.5 16.5 0 1 0 -33 0Z"
+                    fill="url(#dv-duck-2-14)"
+                  />
+                  <path
+                    d="M140.5 165a11.5 11.5 0 1 0 23 0a11.5 11.5 0 1 0 -23 0Z"
+                    fill="url(#dv-duck-2-15)"
+                  />
+                  <path
+                    d="M145 159Q149 154 156 155"
+                    fill="none"
+                    stroke="#ffffff"
+                    stroke-width="1.6"
+                    stroke-opacity="0.48"
+                  />
+                </g>
                 <g data-part="face">
                   <path
                     d="M74 122a12 7.5 0 1 0 24 0a12 7.5 0 1 0 -24 0Z"
-                    fill="url(#dv-duck-2-9)"
+                    fill="url(#dv-duck-2-16)"
                   />
                   <path
                     d="M163.9 109a4.1 3.2 0 1 0 8.2 0a4.1 3.2 0 1 0 -8.2 0Z"
-                    fill="url(#dv-duck-2-9)"
+                    fill="url(#dv-duck-2-16)"
                   />
                 </g>
                 <g data-part="eye-near" style="transform-origin: 107px 104px">
                   <path
                     d="M97.3 104a9.7 12.7 0 1 0 19.4 0a9.7 12.7 0 1 0 -19.4 0Z"
-                    fill="url(#dv-duck-2-10)"
+                    fill="url(#dv-duck-2-17)"
                   />
                   <g data-part="gaze-near" style="transform-origin: 107px 104px">
                     <path d="M100.3 99.4a3.5 3.9 0 1 0 7 0a3.5 3.9 0 1 0 -7 0Z" fill="#ffffff" />
@@ -1809,7 +2023,7 @@
                 <g data-part="eye-far" style="transform-origin: 150px 98px">
                   <path
                     d="M142.3 97.9a7.7 9.4 0 1 0 15.4 0a7.7 9.4 0 1 0 -15.4 0Z"
-                    fill="url(#dv-duck-2-10)"
+                    fill="url(#dv-duck-2-17)"
                   />
                   <g data-part="gaze-far" style="transform-origin: 150px 98px">
                     <path
@@ -1821,15 +2035,15 @@
                 <g data-part="beak">
                   <path
                     d="M119 122C126 121 136 121 147 119C156 118 166 114 172 116C176 121 171 133 164 137C154 144 139 146 128 141C122 138 118 133 119 122Z"
-                    fill="url(#dv-duck-2-11)"
+                    fill="url(#dv-duck-2-18)"
                   />
                   <path
                     d="M119 120C122 115 129 116 133 111C139 107 148 107 155 111C160 113 169 110 174 116C181 124 168 133 153 136C139 139 126 137 120 132C116 129 116 124 119 120Z"
-                    fill="url(#dv-duck-2-12)"
+                    fill="url(#dv-duck-2-19)"
                   />
                   <path
                     d="M122 123C124 119 130 118 135 118C139 118 138 121 135 122L125 126C123 127 121 126 122 123Z"
-                    fill="url(#dv-duck-2-13)"
+                    fill="url(#dv-duck-2-20)"
                   />
                   <path
                     d="M136.75 114.8a2.25 1.55 0 1 0 4.5 0a2.25 1.55 0 1 0 -4.5 0Z"
@@ -1842,35 +2056,36 @@
                 </g>
                 <g data-part="hat">
                   <path
-                    d="M90 30C85 23 89 13 97 11C104 7 114 11 116 18C121 26 115 34 107 35Z"
-                    fill="url(#dv-duck-2-14)"
+                    d="M28 84C32 71 45 63 62 62L58 80C44 85 33 90 28 84Z"
+                    fill="url(#dv-duck-2-21)"
                   />
                   <path
-                    d="M42 77C44 48 58 30 84 25C119 18 152 32 169 62L176 78Z"
-                    fill="url(#dv-duck-2-15)"
+                    d="M144 59C164 60 182 67 190 77C192 81 187 86 177 84C162 80 148 76 136 74Z"
+                    fill="url(#dv-duck-2-21)"
                   />
                   <path
-                    d="M61 59C64 47 71 39 79 35M88 55C91 45 96 37 101 33M119 53C118 46 116 40 113 36"
+                    d="M45 78C46 46 66 25 104 23C141 21 164 40 169 68C144 63 116 63 90 67C70 70 55 74 45 78Z"
+                    fill="url(#dv-duck-2-22)"
+                  />
+                  <path
+                    d="M73 68C75 49 85 33 102 25M135 64C134 45 123 30 108 24M55 56C82 47 124 45 157 52"
                     fill="none"
-                    stroke="#af464a"
+                    stroke="#75554a"
                     stroke-width="1.6"
                     stroke-opacity="0.48"
                   />
                   <path
-                    d="M38 75C53 62 80 55 107 55C133 54 154 58 168 65C176 70 182 78 182 85C182 91 178 94 173 92C155 83 133 78 107 79C81 80 59 85 43 96C34 102 29 83 38 75Z"
-                    fill="url(#dv-duck-2-16)"
+                    d="M83 68C81 48 92 34 105 34C118 34 126 48 124 65C111 63 96 64 83 68Z"
+                    fill="url(#dv-duck-2-21)"
                   />
                   <path
-                    d="M46 79L49 86M60 72L63 79M76 67L78 74M92 64L93 71M108 62V69M124 63V70M140 65L139 72M155 69L153 76M168 75L166 82"
-                    fill="none"
-                    stroke="#c6a285"
-                    stroke-width="1.6"
-                    stroke-opacity="0.48"
+                    d="M95 25C92 18 99 16 104 22C109 16 116 18 113 25C108 27 100 27 95 25Z"
+                    fill="url(#dv-duck-2-23)"
                   />
                 </g>
               </g>
             </svg>
-            <figcaption>Beanie + scarf</figcaption>
+            <figcaption>Duck Detective</figcaption>
           </figure>
           <figure>
             <svg
@@ -1919,36 +2134,61 @@
                   <stop offset="66.66666666666667%" stop-color="#206658" />
                   <stop offset="100%" stop-color="#2b7a6a" />
                 </radialGradient>
-                <radialGradient id="dv-duck-3-8" cx="50%" cy="50%" r="50%">
+                <linearGradient id="dv-duck-3-8" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="50%" stop-color="#f6ebd9" />
+                  <stop offset="100%" stop-color="#d6c3ad" />
+                </linearGradient>
+                <radialGradient id="dv-duck-3-9" cx="33%" cy="24%" r="78%">
+                  <stop offset="0%" stop-color="#c8b299" />
+                  <stop offset="50%" stop-color="#8a684f" />
+                  <stop offset="100%" stop-color="#684a48" />
+                </radialGradient>
+                <linearGradient id="dv-duck-3-10" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0a6" />
+                  <stop offset="50%" stop-color="#f0bb45" />
+                  <stop offset="100%" stop-color="#b87924" />
+                </linearGradient>
+                <linearGradient id="dv-duck-3-11" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="50%" stop-color="#f2e5d3" />
+                  <stop offset="100%" stop-color="#cfbda8" />
+                </linearGradient>
+                <radialGradient id="dv-duck-3-12" cx="33%" cy="24%" r="78%">
+                  <stop offset="0%" stop-color="#eca495" />
+                  <stop offset="50%" stop-color="#d9534f" />
+                  <stop offset="100%" stop-color="#973f48" />
+                </radialGradient>
+                <radialGradient id="dv-duck-3-13" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#f3a08e" />
                   <stop offset="25%" stop-color="#f3a08e" />
                   <stop offset="100%" stop-color="#f3a08e" stop-opacity="0" />
                 </radialGradient>
-                <radialGradient id="dv-duck-3-9" cx="36%" cy="26%" r="72%">
+                <radialGradient id="dv-duck-3-14" cx="36%" cy="26%" r="72%">
                   <stop offset="0%" stop-color="#634136" />
                   <stop offset="50%" stop-color="#372321" />
                   <stop offset="100%" stop-color="#1d1414" />
                 </radialGradient>
-                <linearGradient id="dv-duck-3-10" x2="28%" y2="100%">
+                <linearGradient id="dv-duck-3-15" x2="28%" y2="100%">
                   <stop offset="0%" stop-color="#d17b2e" />
                   <stop offset="50%" stop-color="#ed963d" />
                   <stop offset="100%" stop-color="#b6581f" />
                 </linearGradient>
-                <radialGradient id="dv-duck-3-11" cx="39%" cy="15%" r="92%">
+                <radialGradient id="dv-duck-3-16" cx="39%" cy="15%" r="92%">
                   <stop offset="0%" stop-color="#ffeb9c" />
                   <stop offset="50%" stop-color="#ffb43f" />
                   <stop offset="100%" stop-color="#db7525" />
                 </radialGradient>
-                <radialGradient id="dv-duck-3-12" cx="45%" cy="20%" r="67%">
+                <radialGradient id="dv-duck-3-17" cx="45%" cy="20%" r="67%">
                   <stop offset="0%" stop-color="#ffefb7" />
                   <stop offset="100%" stop-color="#ffefb7" stop-opacity="0" />
                 </radialGradient>
-                <linearGradient id="dv-duck-3-13" x2="28%" y2="100%">
+                <linearGradient id="dv-duck-3-18" x2="28%" y2="100%">
                   <stop offset="0%" stop-color="#f1cc82" />
                   <stop offset="50%" stop-color="#e9b44c" />
                   <stop offset="100%" stop-color="#a97e47" />
                 </linearGradient>
-                <radialGradient id="dv-duck-3-14" cx="33%" cy="24%" r="78%">
+                <radialGradient id="dv-duck-3-19" cx="33%" cy="24%" r="78%">
                   <stop offset="0%" stop-color="#f6daa0" />
                   <stop offset="50%" stop-color="#e9b44c" />
                   <stop offset="100%" stop-color="#9b7346" />
@@ -2008,6 +2248,35 @@
                     fill="url(#dv-duck-3-7)"
                   />
                 </g>
+                <g data-part="outfit">
+                  <path
+                    d="M63 142C86 151 132 151 156 141L152 158C128 168 88 167 66 156Z"
+                    fill="url(#dv-duck-3-8)"
+                  />
+                  <path
+                    d="M61 146C48 155 41 168 41 182C41 200 56 213 84 217C108 220 138 218 156 209C170 201 171 186 167 171C164 160 160 151 155 146L138 152L126 174L102 152Z"
+                    fill="url(#dv-duck-3-9)"
+                  />
+                  <path
+                    d="M126 174L126 215"
+                    fill="none"
+                    stroke="#6e4f49"
+                    stroke-width="1.6"
+                    stroke-opacity="0.48"
+                  />
+                  <path
+                    d="M123.2 184a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"
+                    fill="url(#dv-duck-3-10)"
+                  />
+                  <path
+                    d="M123.2 196a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"
+                    fill="url(#dv-duck-3-10)"
+                  />
+                  <path
+                    d="M123.2 207a2.8 2.8 0 1 0 5.6 0a2.8 2.8 0 1 0 -5.6 0Z"
+                    fill="url(#dv-duck-3-10)"
+                  />
+                </g>
                 <g data-part="wing" style="transform-origin: 77px 163px">
                   <path
                     d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
@@ -2021,20 +2290,36 @@
                     stroke-opacity="0.34"
                   />
                 </g>
+                <g data-part="prop-hand" style="transform-origin: 134px 182px">
+                  <path
+                    d="M128 151Q126 144 130 140M139 150Q137 143 141 139"
+                    fill="none"
+                    stroke="#c9bab0"
+                    stroke-width="1.6"
+                    stroke-opacity="0.48"
+                  />
+                  <path d="M118 164H150L145 202Q134 205 123 202Z" fill="url(#dv-duck-3-11)" />
+                  <path d="M120 175H148L146.5 191H121.5Z" fill="url(#dv-duck-3-12)" />
+                  <path d="M134 179L138 183L134 187L130 183Z" fill="#ffffff" />
+                  <path
+                    d="M117.5 157H150.5Q154 157 154 160.5V161.5Q154 165 150.5 165H117.5Q114 165 114 161.5V160.5Q114 157 117.5 157Z"
+                    fill="url(#dv-duck-3-11)"
+                  />
+                </g>
                 <g data-part="face">
                   <path
                     d="M74 122a12 7.5 0 1 0 24 0a12 7.5 0 1 0 -24 0Z"
-                    fill="url(#dv-duck-3-8)"
+                    fill="url(#dv-duck-3-13)"
                   />
                   <path
                     d="M163.9 109a4.1 3.2 0 1 0 8.2 0a4.1 3.2 0 1 0 -8.2 0Z"
-                    fill="url(#dv-duck-3-8)"
+                    fill="url(#dv-duck-3-13)"
                   />
                 </g>
                 <g data-part="eye-near" style="transform-origin: 107px 104px">
                   <path
                     d="M97.3 104a9.7 12.7 0 1 0 19.4 0a9.7 12.7 0 1 0 -19.4 0Z"
-                    fill="url(#dv-duck-3-9)"
+                    fill="url(#dv-duck-3-14)"
                   />
                   <g data-part="gaze-near" style="transform-origin: 107px 104px">
                     <path d="M100.3 99.4a3.5 3.9 0 1 0 7 0a3.5 3.9 0 1 0 -7 0Z" fill="#ffffff" />
@@ -2043,7 +2328,7 @@
                 <g data-part="eye-far" style="transform-origin: 150px 98px">
                   <path
                     d="M142.3 97.9a7.7 9.4 0 1 0 15.4 0a7.7 9.4 0 1 0 -15.4 0Z"
-                    fill="url(#dv-duck-3-9)"
+                    fill="url(#dv-duck-3-14)"
                   />
                   <g data-part="gaze-far" style="transform-origin: 150px 98px">
                     <path
@@ -2055,15 +2340,15 @@
                 <g data-part="beak">
                   <path
                     d="M119 122C126 121 136 121 147 119C156 118 166 114 172 116C176 121 171 133 164 137C154 144 139 146 128 141C122 138 118 133 119 122Z"
-                    fill="url(#dv-duck-3-10)"
+                    fill="url(#dv-duck-3-15)"
                   />
                   <path
                     d="M119 120C122 115 129 116 133 111C139 107 148 107 155 111C160 113 169 110 174 116C181 124 168 133 153 136C139 139 126 137 120 132C116 129 116 124 119 120Z"
-                    fill="url(#dv-duck-3-11)"
+                    fill="url(#dv-duck-3-16)"
                   />
                   <path
                     d="M122 123C124 119 130 118 135 118C139 118 138 121 135 122L125 126C123 127 121 126 122 123Z"
-                    fill="url(#dv-duck-3-12)"
+                    fill="url(#dv-duck-3-17)"
                   />
                   <path
                     d="M136.75 114.8a2.25 1.55 0 1 0 4.5 0a2.25 1.55 0 1 0 -4.5 0Z"
@@ -2077,11 +2362,11 @@
                 <g data-part="hat">
                   <path
                     d="M38 72C52 58 79 50 106 49C137 48 165 54 177 66C183 71 188 77 186 83C184 90 173 93 159 89C139 84 125 82 104 84C83 86 62 91 46 97C38 100 29 99 28 93C26 87 30 80 38 72Z"
-                    fill="url(#dv-duck-3-13)"
+                    fill="url(#dv-duck-3-18)"
                   />
                   <path
                     d="M53 72C53 62 55 46 59 40C65 31 83 25 104 24C124 23 139 26 146 32C152 37 157 54 159 64C137 60 117 60 98 62C80 64 67 67 53 72Z"
-                    fill="url(#dv-duck-3-14)"
+                    fill="url(#dv-duck-3-19)"
                   />
                   <path
                     d="M58 60C82 51 122 47 152 53"
@@ -2100,7 +2385,7 @@
                 </g>
               </g>
             </svg>
-            <figcaption>Mallard + bucket hat</figcaption>
+            <figcaption>Mallard + bucket + coffee</figcaption>
           </figure>
           <figure>
             <svg
@@ -2146,24 +2431,24 @@
                   <stop offset="100%" stop-color="#f9bb49" />
                 </radialGradient>
                 <radialGradient id="dv-duck-4-7" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#b1d1c1" />
-                  <stop offset="50%" stop-color="#5aa9a3" />
-                  <stop offset="100%" stop-color="#4d6f78" />
+                  <stop offset="0%" stop-color="#accabb" />
+                  <stop offset="50%" stop-color="#4f9b96" />
+                  <stop offset="100%" stop-color="#476770" />
                 </radialGradient>
                 <linearGradient id="dv-duck-4-8" x2="28%" y2="100%">
-                  <stop offset="0%" stop-color="#79b7ae" />
-                  <stop offset="50%" stop-color="#5aa9a3" />
-                  <stop offset="100%" stop-color="#4d6e77" />
+                  <stop offset="0%" stop-color="#70aca3" />
+                  <stop offset="50%" stop-color="#4f9b96" />
+                  <stop offset="100%" stop-color="#47666f" />
                 </linearGradient>
                 <linearGradient id="dv-duck-4-9" x2="28%" y2="100%">
-                  <stop offset="0%" stop-color="#fff0bb" />
-                  <stop offset="50%" stop-color="#f4cd7e" />
-                  <stop offset="100%" stop-color="#b27c4e" />
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="50%" stop-color="#f6ebd9" />
+                  <stop offset="100%" stop-color="#d6c3ad" />
                 </linearGradient>
                 <radialGradient id="dv-duck-4-10" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#b8d4c3" />
-                  <stop offset="50%" stop-color="#5aa9a3" />
-                  <stop offset="100%" stop-color="#4d7179" />
+                  <stop offset="0%" stop-color="#b3cebd" />
+                  <stop offset="50%" stop-color="#4f9b96" />
+                  <stop offset="100%" stop-color="#476971" />
                 </radialGradient>
                 <radialGradient id="dv-duck-4-11" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#f3a08e" />
@@ -2189,6 +2474,15 @@
                   <stop offset="0%" stop-color="#ffefb7" />
                   <stop offset="100%" stop-color="#ffefb7" stop-opacity="0" />
                 </radialGradient>
+                <radialGradient id="dv-duck-4-16" cx="33%" cy="24%" r="78%">
+                  <stop offset="0%" stop-color="#eca495" />
+                  <stop offset="50%" stop-color="#d9534f" />
+                  <stop offset="100%" stop-color="#973f48" />
+                </radialGradient>
+                <linearGradient id="dv-duck-4-17" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#707787" />
+                  <stop offset="100%" stop-color="#3d414d" />
+                </linearGradient>
               </defs>
               <g data-part="shadow" style="transform-origin: 99px 231px">
                 <ellipse cx="99" cy="231" rx="78" ry="13" fill="url(#dv-duck-4-1)" opacity="0.34" />
@@ -2246,19 +2540,27 @@
                     fill="url(#dv-duck-4-7)"
                   />
                   <path
-                    d="M45 193C65 205 117 212 160 194C160 204 149 211 132 215C103 221 58 216 48 204Z"
+                    d="M45 196C68 208 118 213 160 197C159 206 149 212 132 216C103 221 59 216 48 206Z"
+                    fill="url(#dv-duck-4-8)"
+                  />
+                  <path d="M100 183H147L153 203Q124 209 94 203Z" fill="url(#dv-duck-4-8)" />
+                  <path
+                    d="M58 139C83 152 135 153 160 139C165 143 166 153 159 158C134 171 84 169 59 157C52 153 53 143 58 139Z"
                     fill="url(#dv-duck-4-8)"
                   />
                   <path
-                    d="M62 142C85 150 133 151 157 141C161 140 164 146 162 151C156 164 90 170 64 157C58 154 57 145 62 142Z"
+                    d="M112 162Q111 173 113 180M136 161Q138 172 136 179"
+                    fill="none"
+                    stroke="url(#dv-duck-4-9)"
+                    stroke-width="2.6"
+                  />
+                  <path
+                    d="M110.6 181a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"
                     fill="url(#dv-duck-4-9)"
                   />
                   <path
-                    d="M62 202L64 206M76 206L78 211M91 209L92 214M107 210V215M123 208V213M138 205L137 210M151 200L149 204"
-                    fill="none"
-                    stroke="#4f797f"
-                    stroke-width="1.6"
-                    stroke-opacity="0.48"
+                    d="M133.6 180a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"
+                    fill="url(#dv-duck-4-9)"
                   />
                 </g>
                 <g data-part="wing" style="transform-origin: 77px 163px">
@@ -2327,9 +2629,23 @@
                     fill="#b97128"
                   />
                 </g>
+                <g data-part="prop">
+                  <path
+                    d="M53 102C47 62 70 34 108 31C139 29 162 43 170 65"
+                    fill="none"
+                    stroke="url(#dv-duck-4-16)"
+                    stroke-width="5"
+                  />
+                  <path d="M51 109a7 14 0 1 0 14 0a7 14 0 1 0 -14 0Z" fill="url(#dv-duck-4-17)" />
+                  <path
+                    d="M40.5 109a10.5 15.5 0 1 0 21 0a10.5 15.5 0 1 0 -21 0Z"
+                    fill="url(#dv-duck-4-16)"
+                  />
+                  <path d="M44.8 109a4.2 6.2 0 1 0 8.4 0a4.2 6.2 0 1 0 -8.4 0Z" fill="#f2bcaa" />
+                </g>
               </g>
             </svg>
-            <figcaption>Yellow + sweater</figcaption>
+            <figcaption>Yellow + hoodie + headphones</figcaption>
           </figure>
           <figure>
             <svg
@@ -2349,9 +2665,9 @@
                   <stop offset="100%" stop-color="#68454b" stop-opacity="0" />
                 </radialGradient>
                 <radialGradient id="dv-duck-5-2" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#dfad83" />
-                  <stop offset="50%" stop-color="#ac7f63" />
-                  <stop offset="100%" stop-color="#795442" />
+                  <stop offset="0%" stop-color="#ba8a69" />
+                  <stop offset="50%" stop-color="#835740" />
+                  <stop offset="100%" stop-color="#593729" />
                 </radialGradient>
                 <radialGradient id="dv-duck-5-3" cx="33%" cy="24%" r="78%">
                   <stop offset="0%" stop-color="#ffca6e" />
@@ -2359,83 +2675,79 @@
                   <stop offset="100%" stop-color="#c66a2d" />
                 </radialGradient>
                 <radialGradient id="dv-duck-5-4" cx="35%" cy="55%" r="61%">
-                  <stop offset="0%" stop-color="#f5e3c7" />
-                  <stop offset="50%" stop-color="#dac1a5" />
-                  <stop offset="100%" stop-color="#a77f62" />
+                  <stop offset="0%" stop-color="#d4a886" />
+                  <stop offset="33.333333333333336%" stop-color="#a87b5c" />
+                  <stop offset="66.66666666666667%" stop-color="#6c4531" />
+                  <stop offset="100%" stop-color="#82573e" />
                 </radialGradient>
-                <linearGradient id="dv-duck-5-5" x2="28%" y2="100%">
-                  <stop offset="0%" stop-color="#fff5d9" />
-                  <stop offset="50%" stop-color="#fff5d9" />
-                  <stop offset="100%" stop-color="#d9bfa2" />
-                </linearGradient>
+                <radialGradient id="dv-duck-5-5" cx="40%" cy="35%" r="78%">
+                  <stop offset="0%" stop-color="#f8e8d4" />
+                  <stop offset="50%" stop-color="#e3c5a4" />
+                  <stop offset="100%" stop-color="#bd9574" />
+                </radialGradient>
                 <radialGradient id="dv-duck-5-6" cx="55%" cy="0%" r="87%">
                   <stop offset="0%" stop-color="#865638" />
                   <stop offset="100%" stop-color="#865638" stop-opacity="0" />
                 </radialGradient>
                 <radialGradient id="dv-duck-5-7" cx="30%" cy="26%" r="98%">
-                  <stop offset="0%" stop-color="#8dd4ab" />
-                  <stop offset="33.333333333333336%" stop-color="#419e80" />
-                  <stop offset="66.66666666666667%" stop-color="#206658" />
-                  <stop offset="100%" stop-color="#2b7a6a" />
+                  <stop offset="0%" stop-color="#d4a886" />
+                  <stop offset="33.333333333333336%" stop-color="#a87b5c" />
+                  <stop offset="66.66666666666667%" stop-color="#6c4531" />
+                  <stop offset="100%" stop-color="#82573e" />
                 </radialGradient>
                 <radialGradient id="dv-duck-5-8" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#e6ae92" />
-                  <stop offset="50%" stop-color="#c9603f" />
-                  <stop offset="100%" stop-color="#8c463f" />
+                  <stop offset="0%" stop-color="#eda899" />
+                  <stop offset="50%" stop-color="#d9534f" />
+                  <stop offset="100%" stop-color="#953e48" />
                 </radialGradient>
                 <linearGradient id="dv-duck-5-9" x2="28%" y2="100%">
-                  <stop offset="0%" stop-color="#d37c5d" />
-                  <stop offset="50%" stop-color="#c9603f" />
-                  <stop offset="100%" stop-color="#8b453f" />
+                  <stop offset="0%" stop-color="#fae1ca" />
+                  <stop offset="50%" stop-color="#f4c7b4" />
+                  <stop offset="100%" stop-color="#eda798" />
                 </linearGradient>
-                <linearGradient id="dv-duck-5-10" x2="28%" y2="100%">
-                  <stop offset="0%" stop-color="#fff0bb" />
-                  <stop offset="50%" stop-color="#f4cd7e" />
-                  <stop offset="100%" stop-color="#b27c4e" />
-                </linearGradient>
-                <radialGradient id="dv-duck-5-11" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#e8b498" />
-                  <stop offset="50%" stop-color="#c9603f" />
-                  <stop offset="100%" stop-color="#8e463f" />
-                </radialGradient>
-                <radialGradient id="dv-duck-5-12" cx="50%" cy="50%" r="50%">
+                <radialGradient id="dv-duck-5-10" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#f3a08e" />
                   <stop offset="25%" stop-color="#f3a08e" />
                   <stop offset="100%" stop-color="#f3a08e" stop-opacity="0" />
                 </radialGradient>
-                <radialGradient id="dv-duck-5-13" cx="36%" cy="26%" r="72%">
+                <radialGradient id="dv-duck-5-11" cx="36%" cy="26%" r="72%">
                   <stop offset="0%" stop-color="#634136" />
                   <stop offset="50%" stop-color="#372321" />
                   <stop offset="100%" stop-color="#1d1414" />
                 </radialGradient>
-                <linearGradient id="dv-duck-5-14" x2="28%" y2="100%">
+                <linearGradient id="dv-duck-5-12" x2="28%" y2="100%">
                   <stop offset="0%" stop-color="#d17b2e" />
                   <stop offset="50%" stop-color="#ed963d" />
                   <stop offset="100%" stop-color="#b6581f" />
                 </linearGradient>
-                <radialGradient id="dv-duck-5-15" cx="39%" cy="15%" r="92%">
+                <radialGradient id="dv-duck-5-13" cx="39%" cy="15%" r="92%">
                   <stop offset="0%" stop-color="#ffeb9c" />
                   <stop offset="50%" stop-color="#ffb43f" />
                   <stop offset="100%" stop-color="#db7525" />
                 </radialGradient>
-                <radialGradient id="dv-duck-5-16" cx="45%" cy="20%" r="67%">
+                <radialGradient id="dv-duck-5-14" cx="45%" cy="20%" r="67%">
                   <stop offset="0%" stop-color="#ffefb7" />
                   <stop offset="100%" stop-color="#ffefb7" stop-opacity="0" />
                 </radialGradient>
+                <linearGradient id="dv-duck-5-15" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0a6" />
+                  <stop offset="50%" stop-color="#f0bb45" />
+                  <stop offset="100%" stop-color="#b87924" />
+                </linearGradient>
+                <linearGradient id="dv-duck-5-16" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#949392" />
+                  <stop offset="50%" stop-color="#535866" />
+                  <stop offset="100%" stop-color="#4a4457" />
+                </linearGradient>
                 <radialGradient id="dv-duck-5-17" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#fffae8" />
-                  <stop offset="50%" stop-color="#ebd3b0" />
-                  <stop offset="100%" stop-color="#ac866e" />
+                  <stop offset="0%" stop-color="#b8b4ab" />
+                  <stop offset="50%" stop-color="#535866" />
+                  <stop offset="100%" stop-color="#494054" />
                 </radialGradient>
-                <radialGradient id="dv-duck-5-18" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#b7c4d0" />
-                  <stop offset="50%" stop-color="#4f7fbf" />
-                  <stop offset="100%" stop-color="#465685" />
-                </radialGradient>
-                <linearGradient id="dv-duck-5-19" x2="28%" y2="100%">
-                  <stop offset="0%" stop-color="#fff8e5" />
-                  <stop offset="50%" stop-color="#f9e4c6" />
-                  <stop offset="100%" stop-color="#c29c7d" />
+                <linearGradient id="dv-duck-5-18" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#535866" />
+                  <stop offset="50%" stop-color="#4c485a" />
+                  <stop offset="100%" stop-color="#473c51" />
                 </linearGradient>
               </defs>
               <g data-part="shadow" style="transform-origin: 99px 231px">
@@ -2480,7 +2792,7 @@
                     fill="url(#dv-duck-5-4)"
                   />
                   <path
-                    d="M63 144C50 136 43 121 43 103C43 78 58 59 81 51C75 47 72 40 76 36C81 32 91 36 99 43C98 35 103 31 108 34C112 36 114 41 116 45C146 45 169 60 177 84C185 108 178 132 158 144C146 159 126 164 101 162C84 161 69 155 61 148L63 144Z"
+                    d="M90 152C112 158 143 155 161 148C167 163 167 185 155 201C140 211 116 213 98 205C88 195 85 174 90 152Z"
                     fill="url(#dv-duck-5-5)"
                   />
                   <path
@@ -2494,21 +2806,27 @@
                 </g>
                 <g data-part="outfit">
                   <path
-                    d="M62 145C47 153 38 165 38 179C38 198 51 211 76 216C99 222 131 220 151 211C172 201 174 188 170 172C168 161 164 153 157 145C133 156 90 157 62 145Z"
+                    d="M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
+                    fill="url(#dv-duck-5-8)"
+                  />
+                  <path d="M143.5 151.5L149 151L150.5 178.2L144.8 179Z" fill="#ba494c" />
+                  <path
+                    d="M122.4 178.5Q136.5 181.2 150.5 178.2L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
+                    fill="url(#dv-duck-5-9)"
+                  />
+                  <path d="M123.5 178.7Q136.5 181.2 149.8 178.4" fill="none" />
+                  <path
+                    d="M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
+                    fill="none"
+                  />
+                  <path
+                    d="M60 137C81 148 132 151 157 137C161 135 166 141 166 147C166 153 164 157 160 159C134 172 87 167 61 156C55 153 54 142 60 137Z"
                     fill="url(#dv-duck-5-8)"
                   />
                   <path
-                    d="M45 193C65 205 117 212 160 194C160 204 149 211 132 215C103 221 58 216 48 204Z"
-                    fill="url(#dv-duck-5-9)"
-                  />
-                  <path
-                    d="M62 142C85 150 133 151 157 141C161 140 164 146 162 151C156 164 90 170 64 157C58 154 57 145 62 142Z"
-                    fill="url(#dv-duck-5-10)"
-                  />
-                  <path
-                    d="M62 202L64 206M76 206L78 211M91 209L92 214M107 210V215M123 208V213M138 205L137 210M151 200L149 204"
+                    d="M65 147C89 157 134 160 158 147"
                     fill="none"
-                    stroke="#964a3f"
+                    stroke="#a04249"
                     stroke-width="1.6"
                     stroke-opacity="0.48"
                   />
@@ -2516,7 +2834,7 @@
                 <g data-part="wing" style="transform-origin: 77px 163px">
                   <path
                     d="M76 157C87 153 99 161 102 172C107 186 94 199 78 200C71 200 69 196 73 192C58 193 52 186 55 177C58 168 66 161 76 157Z"
-                    fill="url(#dv-duck-5-11)"
+                    fill="url(#dv-duck-5-2)"
                   />
                   <path
                     d="M72 184Q78 185 82 181"
@@ -2529,17 +2847,17 @@
                 <g data-part="face">
                   <path
                     d="M74 122a12 7.5 0 1 0 24 0a12 7.5 0 1 0 -24 0Z"
-                    fill="url(#dv-duck-5-12)"
+                    fill="url(#dv-duck-5-10)"
                   />
                   <path
                     d="M163.9 109a4.1 3.2 0 1 0 8.2 0a4.1 3.2 0 1 0 -8.2 0Z"
-                    fill="url(#dv-duck-5-12)"
+                    fill="url(#dv-duck-5-10)"
                   />
                 </g>
                 <g data-part="eye-near" style="transform-origin: 107px 104px">
                   <path
                     d="M97.3 104a9.7 12.7 0 1 0 19.4 0a9.7 12.7 0 1 0 -19.4 0Z"
-                    fill="url(#dv-duck-5-13)"
+                    fill="url(#dv-duck-5-11)"
                   />
                   <g data-part="gaze-near" style="transform-origin: 107px 104px">
                     <path d="M100.3 99.4a3.5 3.9 0 1 0 7 0a3.5 3.9 0 1 0 -7 0Z" fill="#ffffff" />
@@ -2548,7 +2866,7 @@
                 <g data-part="eye-far" style="transform-origin: 150px 98px">
                   <path
                     d="M142.3 97.9a7.7 9.4 0 1 0 15.4 0a7.7 9.4 0 1 0 -15.4 0Z"
-                    fill="url(#dv-duck-5-13)"
+                    fill="url(#dv-duck-5-11)"
                   />
                   <g data-part="gaze-far" style="transform-origin: 150px 98px">
                     <path
@@ -2560,15 +2878,15 @@
                 <g data-part="beak">
                   <path
                     d="M119 122C126 121 136 121 147 119C156 118 166 114 172 116C176 121 171 133 164 137C154 144 139 146 128 141C122 138 118 133 119 122Z"
-                    fill="url(#dv-duck-5-14)"
+                    fill="url(#dv-duck-5-12)"
                   />
                   <path
                     d="M119 120C122 115 129 116 133 111C139 107 148 107 155 111C160 113 169 110 174 116C181 124 168 133 153 136C139 139 126 137 120 132C116 129 116 124 119 120Z"
-                    fill="url(#dv-duck-5-15)"
+                    fill="url(#dv-duck-5-13)"
                   />
                   <path
                     d="M122 123C124 119 130 118 135 118C139 118 138 121 135 122L125 126C123 127 121 126 122 123Z"
-                    fill="url(#dv-duck-5-16)"
+                    fill="url(#dv-duck-5-14)"
                   />
                   <path
                     d="M136.75 114.8a2.25 1.55 0 1 0 4.5 0a2.25 1.55 0 1 0 -4.5 0Z"
@@ -2579,37 +2897,52 @@
                     fill="#b97128"
                   />
                 </g>
-                <g data-part="hat">
+                <g data-part="prop">
                   <path
-                    d="M90 30C85 23 89 13 97 11C104 7 114 11 116 18C121 26 115 34 107 35Z"
-                    fill="url(#dv-duck-5-17)"
-                  />
-                  <path
-                    d="M42 77C44 48 58 30 84 25C119 18 152 32 169 62L176 78Z"
-                    fill="url(#dv-duck-5-18)"
-                  />
-                  <path
-                    d="M61 59C64 47 71 39 79 35M88 55C91 45 96 37 101 33M119 53C118 46 116 40 113 36"
+                    d="M93 111Q86 126 84 146"
                     fill="none"
-                    stroke="#4a669c"
+                    stroke="url(#dv-duck-5-15)"
+                    stroke-width="2.6"
+                  />
+                  <path
+                    d="M91.8 104a15.2 16.2 0 1 0 30.4 0a15.2 16.2 0 1 0 -30.4 0Z"
+                    fill="#d6f4ff"
+                    fill-opacity="0.3"
+                    stroke="url(#dv-duck-5-15)"
+                    stroke-width="2.6"
+                  />
+                  <path
+                    d="M98 96L104 92"
+                    fill="none"
+                    stroke="#ffffff"
                     stroke-width="1.6"
                     stroke-opacity="0.48"
                   />
+                </g>
+                <g data-part="hat">
                   <path
-                    d="M38 75C53 62 80 55 107 55C133 54 154 58 168 65C176 70 182 78 182 85C182 91 178 94 173 92C155 83 133 78 107 79C81 80 59 85 43 96C34 102 29 83 38 75Z"
-                    fill="url(#dv-duck-5-19)"
+                    d="M24 85C34 70 68 58 106 55C144 52 178 58 190 70C195 76 190 83 177 83C155 76 130 74 102 77C74 80 48 87 33 93C25 96 20 90 24 85Z"
+                    fill="url(#dv-duck-5-16)"
                   />
                   <path
-                    d="M46 79L49 86M60 72L63 79M76 67L78 74M92 64L93 71M108 62V69M124 63V70M140 65L139 72M155 69L153 76M168 75L166 82"
+                    d="M54 74L60 36C62 27 78 24 96 27C103 29 109 29 116 25C132 21 147 26 151 36L159 66C136 62 115 62 96 65C78 67 64 70 54 74Z"
+                    fill="url(#dv-duck-5-17)"
+                  />
+                  <path
+                    d="M55 64C78 56 126 51 157 57L159 67C128 61 80 65 54 74Z"
+                    fill="url(#dv-duck-5-18)"
+                  />
+                  <path
+                    d="M76 34C92 38 116 37 134 32"
                     fill="none"
-                    stroke="#c6a285"
+                    stroke="#4d4a5b"
                     stroke-width="1.6"
                     stroke-opacity="0.48"
                   />
                 </g>
               </g>
             </svg>
-            <figcaption>Mallard + sweater + beanie</figcaption>
+            <figcaption>Brown + fedora + scarf + monocle</figcaption>
           </figure>
           <figure>
             <svg
@@ -2629,9 +2962,9 @@
                   <stop offset="100%" stop-color="#68454b" stop-opacity="0" />
                 </radialGradient>
                 <radialGradient id="dv-duck-6-2" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#ffe788" />
-                  <stop offset="50%" stop-color="#ffc443" />
-                  <stop offset="100%" stop-color="#d98727" />
+                  <stop offset="0%" stop-color="#fff3da" />
+                  <stop offset="50%" stop-color="#f0d4b2" />
+                  <stop offset="100%" stop-color="#b78869" />
                 </radialGradient>
                 <radialGradient id="dv-duck-6-3" cx="33%" cy="24%" r="78%">
                   <stop offset="0%" stop-color="#ffca6e" />
@@ -2639,64 +2972,78 @@
                   <stop offset="100%" stop-color="#c66a2d" />
                 </radialGradient>
                 <radialGradient id="dv-duck-6-4" cx="35%" cy="55%" r="61%">
-                  <stop offset="0%" stop-color="#fff6af" />
-                  <stop offset="33.333333333333336%" stop-color="#ffdd63" />
-                  <stop offset="66.66666666666667%" stop-color="#eda030" />
-                  <stop offset="100%" stop-color="#f9bb49" />
+                  <stop offset="0%" stop-color="#fffdf4" />
+                  <stop offset="33.333333333333336%" stop-color="#fcebd0" />
+                  <stop offset="66.66666666666667%" stop-color="#cfac8c" />
+                  <stop offset="100%" stop-color="#dcba96" />
                 </radialGradient>
                 <radialGradient id="dv-duck-6-5" cx="55%" cy="0%" r="87%">
                   <stop offset="0%" stop-color="#865638" />
                   <stop offset="100%" stop-color="#865638" stop-opacity="0" />
                 </radialGradient>
                 <radialGradient id="dv-duck-6-6" cx="30%" cy="26%" r="98%">
-                  <stop offset="0%" stop-color="#fff6af" />
-                  <stop offset="33.333333333333336%" stop-color="#ffdd63" />
-                  <stop offset="66.66666666666667%" stop-color="#eda030" />
-                  <stop offset="100%" stop-color="#f9bb49" />
+                  <stop offset="0%" stop-color="#fffdf4" />
+                  <stop offset="33.333333333333336%" stop-color="#fcebd0" />
+                  <stop offset="66.66666666666667%" stop-color="#cfac8c" />
+                  <stop offset="100%" stop-color="#dcba96" />
                 </radialGradient>
                 <radialGradient id="dv-duck-6-7" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#eda899" />
-                  <stop offset="50%" stop-color="#d9534f" />
-                  <stop offset="100%" stop-color="#953e48" />
+                  <stop offset="0%" stop-color="#acbdce" />
+                  <stop offset="50%" stop-color="#4f7fbf" />
+                  <stop offset="100%" stop-color="#475788" />
                 </radialGradient>
                 <linearGradient id="dv-duck-6-8" x2="28%" y2="100%">
-                  <stop offset="0%" stop-color="#fae1ca" />
-                  <stop offset="50%" stop-color="#f4c7b4" />
-                  <stop offset="100%" stop-color="#eda798" />
+                  <stop offset="0%" stop-color="#7095c4" />
+                  <stop offset="50%" stop-color="#4f7fbf" />
+                  <stop offset="100%" stop-color="#475786" />
                 </linearGradient>
-                <radialGradient id="dv-duck-6-9" cx="50%" cy="50%" r="50%">
+                <linearGradient id="dv-duck-6-9" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#e09d55" />
+                  <stop offset="100%" stop-color="#b5692b" />
+                </linearGradient>
+                <radialGradient id="dv-duck-6-10" cx="40%" cy="35%" r="75%">
+                  <stop offset="0%" stop-color="#fff9e6" />
+                  <stop offset="50%" stop-color="#f7e0b2" />
+                  <stop offset="100%" stop-color="#dfc08c" />
+                </radialGradient>
+                <linearGradient id="dv-duck-6-11" x2="28%" y2="100%">
+                  <stop offset="0%" stop-color="#fff0a6" />
+                  <stop offset="50%" stop-color="#f0bb45" />
+                  <stop offset="100%" stop-color="#b87924" />
+                </linearGradient>
+                <radialGradient id="dv-duck-6-12" cx="50%" cy="50%" r="50%">
                   <stop offset="0%" stop-color="#f3a08e" />
                   <stop offset="25%" stop-color="#f3a08e" />
                   <stop offset="100%" stop-color="#f3a08e" stop-opacity="0" />
                 </radialGradient>
-                <radialGradient id="dv-duck-6-10" cx="36%" cy="26%" r="72%">
+                <radialGradient id="dv-duck-6-13" cx="36%" cy="26%" r="72%">
                   <stop offset="0%" stop-color="#634136" />
                   <stop offset="50%" stop-color="#372321" />
                   <stop offset="100%" stop-color="#1d1414" />
                 </radialGradient>
-                <linearGradient id="dv-duck-6-11" x2="28%" y2="100%">
+                <linearGradient id="dv-duck-6-14" x2="28%" y2="100%">
                   <stop offset="0%" stop-color="#d17b2e" />
                   <stop offset="50%" stop-color="#ed963d" />
                   <stop offset="100%" stop-color="#b6581f" />
                 </linearGradient>
-                <radialGradient id="dv-duck-6-12" cx="39%" cy="15%" r="92%">
+                <radialGradient id="dv-duck-6-15" cx="39%" cy="15%" r="92%">
                   <stop offset="0%" stop-color="#ffeb9c" />
                   <stop offset="50%" stop-color="#ffb43f" />
                   <stop offset="100%" stop-color="#db7525" />
                 </radialGradient>
-                <radialGradient id="dv-duck-6-13" cx="45%" cy="20%" r="67%">
+                <radialGradient id="dv-duck-6-16" cx="45%" cy="20%" r="67%">
                   <stop offset="0%" stop-color="#ffefb7" />
                   <stop offset="100%" stop-color="#ffefb7" stop-opacity="0" />
                 </radialGradient>
-                <linearGradient id="dv-duck-6-14" x2="28%" y2="100%">
-                  <stop offset="0%" stop-color="#ae9fc2" />
-                  <stop offset="50%" stop-color="#7d6bb3" />
-                  <stop offset="100%" stop-color="#655088" />
-                </linearGradient>
-                <radialGradient id="dv-duck-6-15" cx="33%" cy="24%" r="78%">
-                  <stop offset="0%" stop-color="#cabccb" />
-                  <stop offset="50%" stop-color="#7d6bb3" />
-                  <stop offset="100%" stop-color="#604b7e" />
+                <radialGradient id="dv-duck-6-17" cx="34%" cy="24%" r="82%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="50%" stop-color="#fff4e2" />
+                  <stop offset="100%" stop-color="#d8c7b6" />
+                </radialGradient>
+                <radialGradient id="dv-duck-6-18" cx="33%" cy="24%" r="78%">
+                  <stop offset="0%" stop-color="#efb2a2" />
+                  <stop offset="50%" stop-color="#d9534f" />
+                  <stop offset="100%" stop-color="#923d47" />
                 </radialGradient>
               </defs>
               <g data-part="shadow" style="transform-origin: 99px 231px">
@@ -2751,29 +3098,23 @@
                 </g>
                 <g data-part="outfit">
                   <path
-                    d="M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
-                    fill="url(#dv-duck-6-7)"
-                  />
-                  <path d="M143.5 151.5L149 151L150.5 178.2L144.8 179Z" fill="#ba494c" />
-                  <path
-                    d="M122.4 178.5Q136.5 181.2 150.5 178.2L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
-                    fill="url(#dv-duck-6-8)"
-                  />
-                  <path d="M123.5 178.7Q136.5 181.2 149.8 178.4" fill="none" />
-                  <path
-                    d="M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z"
-                    fill="none"
-                  />
-                  <path
-                    d="M60 137C81 148 132 151 157 137C161 135 166 141 166 147C166 153 164 157 160 159C134 172 87 167 61 156C55 153 54 142 60 137Z"
+                    d="M123 154L103 144Q98 142 97 148L97 162Q98 168 104 165L123 158Z"
                     fill="url(#dv-duck-6-7)"
                   />
                   <path
-                    d="M65 147C89 157 134 160 158 147"
+                    d="M130 154L149 143Q154 140 155 146L155 159Q154 165 149 163L130 158Z"
+                    fill="url(#dv-duck-6-7)"
+                  />
+                  <path
+                    d="M105 155L116 156M137 155L147 153"
                     fill="none"
-                    stroke="#a04249"
+                    stroke="#485e91"
                     stroke-width="1.6"
                     stroke-opacity="0.48"
+                  />
+                  <path
+                    d="M120.3 156a6.2 6.6 0 1 0 12.4 0a6.2 6.6 0 1 0 -12.4 0Z"
+                    fill="url(#dv-duck-6-8)"
                   />
                 </g>
                 <g data-part="wing" style="transform-origin: 77px 163px">
@@ -2789,20 +3130,34 @@
                     stroke-opacity="0.34"
                   />
                 </g>
-                <g data-part="face">
+                <g data-part="prop-hand" style="transform-origin: 134px 182px">
                   <path
-                    d="M74 122a12 7.5 0 1 0 24 0a12 7.5 0 1 0 -24 0Z"
+                    d="M116 174C111 167 115 158 125 158C131 157 137 157 143 158C153 158 157 167 152 174L151 196Q151 202 144 202H124Q117 202 117 196Z"
                     fill="url(#dv-duck-6-9)"
                   />
                   <path
+                    d="M121 175C118 170 120 164 127 164H141C148 164 150 170 147 175L146 194Q146 197 142 197H126Q122 197 122 194Z"
+                    fill="url(#dv-duck-6-10)"
+                  />
+                  <path
+                    d="M130.5 174H137.5Q140 174 140 176.5V182.5Q140 185 137.5 185H130.5Q128 185 128 182.5V176.5Q128 174 130.5 174Z"
+                    fill="url(#dv-duck-6-11)"
+                  />
+                </g>
+                <g data-part="face">
+                  <path
+                    d="M74 122a12 7.5 0 1 0 24 0a12 7.5 0 1 0 -24 0Z"
+                    fill="url(#dv-duck-6-12)"
+                  />
+                  <path
                     d="M163.9 109a4.1 3.2 0 1 0 8.2 0a4.1 3.2 0 1 0 -8.2 0Z"
-                    fill="url(#dv-duck-6-9)"
+                    fill="url(#dv-duck-6-12)"
                   />
                 </g>
                 <g data-part="eye-near" style="transform-origin: 107px 104px">
                   <path
                     d="M97.3 104a9.7 12.7 0 1 0 19.4 0a9.7 12.7 0 1 0 -19.4 0Z"
-                    fill="url(#dv-duck-6-10)"
+                    fill="url(#dv-duck-6-13)"
                   />
                   <g data-part="gaze-near" style="transform-origin: 107px 104px">
                     <path d="M100.3 99.4a3.5 3.9 0 1 0 7 0a3.5 3.9 0 1 0 -7 0Z" fill="#ffffff" />
@@ -2811,7 +3166,7 @@
                 <g data-part="eye-far" style="transform-origin: 150px 98px">
                   <path
                     d="M142.3 97.9a7.7 9.4 0 1 0 15.4 0a7.7 9.4 0 1 0 -15.4 0Z"
-                    fill="url(#dv-duck-6-10)"
+                    fill="url(#dv-duck-6-13)"
                   />
                   <g data-part="gaze-far" style="transform-origin: 150px 98px">
                     <path
@@ -2823,15 +3178,15 @@
                 <g data-part="beak">
                   <path
                     d="M119 122C126 121 136 121 147 119C156 118 166 114 172 116C176 121 171 133 164 137C154 144 139 146 128 141C122 138 118 133 119 122Z"
-                    fill="url(#dv-duck-6-11)"
+                    fill="url(#dv-duck-6-14)"
                   />
                   <path
                     d="M119 120C122 115 129 116 133 111C139 107 148 107 155 111C160 113 169 110 174 116C181 124 168 133 153 136C139 139 126 137 120 132C116 129 116 124 119 120Z"
-                    fill="url(#dv-duck-6-12)"
+                    fill="url(#dv-duck-6-15)"
                   />
                   <path
                     d="M122 123C124 119 130 118 135 118C139 118 138 121 135 122L125 126C123 127 121 126 122 123Z"
-                    fill="url(#dv-duck-6-13)"
+                    fill="url(#dv-duck-6-16)"
                   />
                   <path
                     d="M136.75 114.8a2.25 1.55 0 1 0 4.5 0a2.25 1.55 0 1 0 -4.5 0Z"
@@ -2844,31 +3199,24 @@
                 </g>
                 <g data-part="hat">
                   <path
-                    d="M38 72C52 58 79 50 106 49C137 48 165 54 177 66C183 71 188 77 186 83C184 90 173 93 159 89C139 84 125 82 104 84C83 86 62 91 46 97C38 100 29 99 28 93C26 87 30 80 38 72Z"
-                    fill="url(#dv-duck-6-14)"
+                    d="M50 66C38 56 36 38 48 28C54 14 73 8 90 14C100 5 122 5 132 14C149 10 166 19 169 34C178 44 174 58 162 66Z"
+                    fill="url(#dv-duck-6-17)"
                   />
                   <path
-                    d="M53 72C53 62 55 46 59 40C65 31 83 25 104 24C124 23 139 26 146 32C152 37 157 54 159 64C137 60 117 60 98 62C80 64 67 67 53 72Z"
-                    fill="url(#dv-duck-6-15)"
-                  />
-                  <path
-                    d="M58 60C82 51 122 47 152 53"
+                    d="M72 56C70 43 72 33 76 26M105 54V22M138 55C140 42 138 33 134 26"
                     fill="none"
-                    stroke="#6b5893"
+                    stroke="#c6a285"
                     stroke-width="1.6"
                     stroke-opacity="0.48"
                   />
                   <path
-                    d="M40 86C67 74 99 70 122 70C142 70 161 73 176 80"
-                    fill="none"
-                    stroke="#6b5893"
-                    stroke-width="1.6"
-                    stroke-opacity="0.48"
+                    d="M47 64C76 55 134 54 165 62L168 78C136 69 78 70 46 81Z"
+                    fill="url(#dv-duck-6-18)"
                   />
                 </g>
               </g>
             </svg>
-            <figcaption>Yellow + scarf + bucket</figcaption>
+            <figcaption>White + chef + bowtie + bread</figcaption>
           </figure>
         </div>
       </section>

@@ -1,4 +1,18 @@
-import type { BodyId, DuckDefinition, HatId, OutfitId } from "./types.ts";
+import type { BodyId, DuckDefinition } from "./types.ts";
+import {
+  SLEEVED_OUTFITS,
+  dark,
+  ellipse,
+  hats,
+  light,
+  linear,
+  outfits,
+  props,
+  radial,
+  roundRect,
+  silhouette,
+} from "./wardrobe.ts";
+import type { PaintPair, Shape } from "./wardrobe.ts";
 
 export type DuckStyle = "sticker" | "soft";
 
@@ -30,27 +44,15 @@ const palettes = {
     lights: ["#fff6af", "#ffdd63", "#eda030", "#f9bb49"],
     feathers: ["#ffe788", "#ffc443", "#d98727"],
   },
+  brown: {
+    body: "#a87b5c",
+    head: "#9a6c4e",
+    shade: "#805339",
+    wing: "#7d5039",
+    lights: ["#d4a886", "#a87b5c", "#6c4531", "#82573e"],
+    feathers: ["#ba8a69", "#835740", "#593729"],
+  },
 } satisfies Record<BodyId, Record<string, string | Array<string>>>;
-
-type Gradient = {
-  stops: ReadonlyArray<string>;
-  offsets?: ReadonlyArray<number>;
-  /** Focal point and radius as percentages of the painted shape's box. */
-  radial?: [number, number, number];
-  /** Fade out the last stop for color that feathers into underlying paths. */
-  fade?: boolean;
-};
-type Paint = string | Gradient;
-type PaintPair = [sticker: string, soft: Paint];
-type Ink = "outline" | "detail" | "seam" | "brow" | "glow" | "z" | "confetti";
-
-interface Shape {
-  d: string;
-  fill?: PaintPair;
-  ink?: Ink;
-  /** Include this filled path in the die-cut silhouette. */
-  edge?: boolean;
-}
 
 export interface Part {
   id: string;
@@ -59,15 +61,6 @@ export interface Part {
   /** Static clip path applied outside this part's animated transform. */
   clip?: string;
 }
-
-const radial = (stops: ReadonlyArray<string>, x = 33, y = 24, radius = 78): Gradient => ({
-  stops,
-  radial: [x, y, radius],
-});
-const linear = (stops: ReadonlyArray<string>, offsets?: ReadonlyArray<number>): Gradient => ({
-  stops,
-  offsets,
-});
 
 const WHITE: PaintPair = ["#fffaf0", "#fff8e5"];
 const CATCHLIGHT: PaintPair = ["#ffffff", "#ffffff"];
@@ -86,42 +79,6 @@ const BILL_GLOSS: PaintPair = [
   "none",
   { ...radial(["#ffefb7", "#ffefb7"], 45, 20, 67), fade: true },
 ];
-
-function silhouette(d: string, fill: PaintPair): Shape {
-  return { d, fill, ink: "outline", edge: true };
-}
-
-function ellipse(cx: number, cy: number, rx: number, ry: number): string {
-  return `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${rx * 2} 0a${rx} ${ry} 0 1 0 ${-rx * 2} 0Z`;
-}
-
-function mix(color: string, target: string, amount: number): string {
-  const short = /^#([\da-f])([\da-f])([\da-f])$/i.exec(color);
-  const hex = short
-    ? short
-        .slice(1)
-        .map((digit) => digit + digit)
-        .join("")
-    : color.slice(1);
-  if (!/^#[\da-f]{6}$/i.test(color) && !short) {
-    return `color-mix(in srgb, ${color}, ${target} ${amount * 100}%)`;
-  }
-  return (
-    "#" +
-    [0, 2, 4]
-      .map((i) => {
-        const from = Number.parseInt(hex.slice(i, i + 2), 16);
-        const to = Number.parseInt(target.slice(i + 1, i + 3), 16);
-        return Math.round(from + (to - from) * amount)
-          .toString(16)
-          .padStart(2, "0");
-      })
-      .join("")
-  );
-}
-
-const light = (color: string, amount: number) => mix(color, "#fff4db", amount);
-const dark = (color: string, amount: number) => mix(color, "#3c233e", amount);
 
 // The crown is shared by the outer silhouette, the head volume and the neck markings.
 const CROWN =
@@ -151,6 +108,13 @@ function plumage(body: BodyId, soft: boolean): Part {
     shapes.push({ d: NECK_RING, fill: [WHITE[0], linear(["#fff5d9", "#fff5d9", "#d9bfa2"])] });
   }
 
+  if (body === "brown") {
+    shapes.push({
+      d: "M90 152C112 158 143 155 161 148C167 163 167 185 155 201C140 211 116 213 98 205C88 195 85 174 90 152Z",
+      fill: ["#ead1b5", radial(["#f8e8d4", "#e3c5a4", "#bd9574"], 40, 35, 78)],
+    });
+  }
+
   if (body === "mallard" || soft) {
     if (soft) {
       shapes.push({
@@ -172,6 +136,7 @@ const LID_FILLS: Record<BodyId, PaintPair> = {
   white: ["#fff5e4", linear(["#fae9ce", "#e8ceb1"])],
   mallard: ["#378d74", linear(["#3e9578", "#27705e"])],
   yellow: ["#ffdb68", linear(["#ffda65", "#eeb03b"])],
+  brown: ["#9a6c4e", linear(["#ab7c5d", "#7a5039"])],
 };
 
 function eyes(body: BodyId): Array<Part> {
@@ -296,116 +261,6 @@ const BEAK: Part = {
   ],
 };
 
-function hats(color: string): Record<HatId, ReadonlyArray<Shape>> {
-  const fabric: PaintPair = [color, radial([light(color, 0.59), color, dark(color, 0.45)])];
-  const brim: PaintPair = [color, linear([light(color, 0.38), color, dark(color, 0.37)])];
-  const cuff: PaintPair = ["#fff1d8", linear(["#fff8e5", "#f9e4c6", "#c29c7d"])];
-  const stitchColor: PaintPair = [dark(color, 0.24), dark(color, 0.27)];
-  const cuffStitch: PaintPair = ["#d6b598", "#c6a285"];
-
-  return {
-    none: [],
-    beanie: [
-      silhouette("M90 30C85 23 89 13 97 11C104 7 114 11 116 18C121 26 115 34 107 35Z", [
-        "#fff1d8",
-        radial(["#fffae8", "#ebd3b0", "#ac866e"]),
-      ]),
-      silhouette("M42 77C44 48 58 30 84 25C119 18 152 32 169 62L176 78Z", fabric),
-      {
-        d: "M61 59C64 47 71 39 79 35M88 55C91 45 96 37 101 33M119 53C118 46 116 40 113 36",
-        ink: "seam",
-        fill: stitchColor,
-      },
-      silhouette(
-        "M38 75C53 62 80 55 107 55C133 54 154 58 168 65C176 70 182 78 182 85C182 91 178 94 173 92C155 83 133 78 107 79C81 80 59 85 43 96C34 102 29 83 38 75Z",
-        cuff,
-      ),
-      {
-        d: "M46 79L49 86M60 72L63 79M76 67L78 74M92 64L93 71M108 62V69M124 63V70M140 65L139 72M155 69L153 76M168 75L166 82",
-        ink: "seam",
-        fill: cuffStitch,
-      },
-    ],
-    bucket: [
-      silhouette(
-        "M38 72C52 58 79 50 106 49C137 48 165 54 177 66C183 71 188 77 186 83C184 90 173 93 159 89C139 84 125 82 104 84C83 86 62 91 46 97C38 100 29 99 28 93C26 87 30 80 38 72Z",
-        brim,
-      ),
-      silhouette(
-        "M53 72C53 62 55 46 59 40C65 31 83 25 104 24C124 23 139 26 146 32C152 37 157 54 159 64C137 60 117 60 98 62C80 64 67 67 53 72Z",
-        fabric,
-      ),
-      {
-        d: "M58 60C82 51 122 47 152 53",
-        ink: "seam",
-        fill: stitchColor,
-      },
-      {
-        d: "M40 86C67 74 99 70 122 70C142 70 161 73 176 80",
-        ink: "seam",
-        fill: stitchColor,
-      },
-    ],
-  };
-}
-
-function outfits(color: string): Record<OutfitId, ReadonlyArray<Shape>> {
-  const fabric: PaintPair = [color, radial([light(color, 0.53), color, dark(color, 0.43)])];
-  const trim: PaintPair = [
-    dark(color, 0.22),
-    linear([light(color, 0.19), color, dark(color, 0.44)]),
-  ];
-  const stripe: PaintPair = [
-    light(color, 0.78),
-    linear([light(color, 0.88), light(color, 0.72), light(color, 0.52)]),
-  ];
-  const tailShade: PaintPair = [dark(color, 0.14), dark(color, 0.2)];
-  const yarn: PaintPair = [dark(color, 0.26), dark(color, 0.36)];
-  const cream: PaintPair = ["#ffe1a0", linear(["#fff0bb", "#f4cd7e", "#b27c4e"])];
-  const scarfTail =
-    "M125 153L149 151L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z";
-  return {
-    none: [],
-    scarf: [
-      silhouette(scarfTail, fabric),
-      {
-        d: "M143.5 151.5L149 151L150.5 178.2L144.8 179Z",
-        fill: tailShade,
-      },
-      {
-        d: "M122.4 178.5Q136.5 181.2 150.5 178.2L151 189Q151 195 144.5 196.2Q136 197.5 127.5 195.8Q122 194.5 122 188.5Z",
-        fill: stripe,
-      },
-      { d: "M123.5 178.7Q136.5 181.2 149.8 178.4", ink: "outline" },
-      { d: scarfTail, ink: "outline" },
-      silhouette(
-        "M60 137C81 148 132 151 157 137C161 135 166 141 166 147C166 153 164 157 160 159C134 172 87 167 61 156C55 153 54 142 60 137Z",
-        fabric,
-      ),
-      { d: "M65 147C89 157 134 160 158 147", ink: "seam", fill: yarn },
-    ],
-    sweater: [
-      silhouette(
-        "M62 145C47 153 38 165 38 179C38 198 51 211 76 216C99 222 131 220 151 211C172 201 174 188 170 172C168 161 164 153 157 145C133 156 90 157 62 145Z",
-        fabric,
-      ),
-      {
-        d: "M45 193C65 205 117 212 160 194C160 204 149 211 132 215C103 221 58 216 48 204Z",
-        fill: trim,
-      },
-      silhouette(
-        "M62 142C85 150 133 151 157 141C161 140 164 146 162 151C156 164 90 170 64 157C58 154 57 145 62 142Z",
-        cream,
-      ),
-      {
-        d: "M62 202L64 206M76 206L78 211M91 209L92 214M107 210V215M123 208V213M138 205L137 210M151 200L149 204",
-        ink: "seam",
-        fill: yarn,
-      },
-    ],
-  };
-}
-
 const LAPTOP: Part = {
   id: "laptop",
   shapes: [
@@ -453,10 +308,6 @@ const CONFETTI_COLORS: ReadonlyArray<PaintPair> = [
   ["#ffc93e", linear(["#ffe58a", "#f2ae24"])],
   ["#6a8ee8", linear(["#a4bdf7", "#5c7ee0"])],
 ];
-
-function roundRect(x: number, y: number, w: number, h: number, r: number): string {
-  return `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
-}
 
 export const confettiParts: ReadonlyArray<Part> = Array.from({ length: CONFETTI_COUNT }, (_, i) => {
   const cx = 106;
@@ -515,10 +366,11 @@ export function buildArt(def: DuckDefinition, style: DuckStyle): Array<Part> {
   const palette = palettes[def.body];
   const feather: PaintPair = [palette.wing, radial(palette.feathers)];
   const outfitColor = def.outfitColor ?? "#4f7fbf";
-  const wing: PaintPair =
-    def.outfit === "sweater"
-      ? [outfitColor, radial([light(outfitColor, 0.57), outfitColor, dark(outfitColor, 0.42)])]
-      : feather;
+  const propColor = def.propColor ?? "#e0a943";
+  const propLayers = props(def.prop ?? "none", propColor);
+  const wing: PaintPair = SLEEVED_OUTFITS.has(def.outfit)
+    ? [outfitColor, radial([light(outfitColor, 0.57), outfitColor, dark(outfitColor, 0.42)])]
+    : feather;
 
   return [
     { id: "tail", shapes: [silhouette(TAIL, feather)] },
@@ -551,6 +403,7 @@ export function buildArt(def: DuckDefinition, style: DuckStyle): Array<Part> {
         { d: "M87 224Q91 225 92 228", ink: "detail" },
       ],
     },
+    { id: "prop", shapes: propLayers.ground },
     plumage(def.body, style === "soft"),
     { id: "outfit", shapes: outfits(outfitColor)[def.outfit] },
     LAPTOP,
@@ -558,9 +411,11 @@ export function buildArt(def: DuckDefinition, style: DuckStyle): Array<Part> {
       id: "wing",
       shapes: [silhouette(WING, wing), { d: "M72 184Q78 185 82 181", ink: "detail" }],
     },
+    { id: "prop-hand", shapes: propLayers.hand },
     FACE,
     ...eyes(def.body),
     BEAK,
+    { id: "prop", shapes: propLayers.face },
     { id: "hat", shapes: hats(def.hatColor ?? "#d9534f")[def.hat] },
   ];
 }

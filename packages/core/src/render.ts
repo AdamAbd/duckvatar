@@ -69,6 +69,12 @@ function paint(shape: Shape, soft: boolean, registerGradient: (value: Gradient) 
     const stroke = soft ? "" : ` stroke="${OUTLINE}" stroke-width="2.8"`;
     return `<path d="${d}" fill="${value}"${stroke}/>`;
   }
+  if (ink === "glass") {
+    return `<path d="${d}" fill="#d6f4ff" fill-opacity="0.3" stroke="${value}" stroke-width="${soft ? 2.6 : 3.4}"/>`;
+  }
+  if (ink === "stroke") {
+    return `<path d="${d}" fill="none" stroke="${value}" stroke-width="${soft ? 2.6 : 3.2}"/>`;
+  }
   if (ink === "detail") {
     const stroke = soft
       ? ' stroke="#805338" stroke-width="1.4" stroke-opacity="0.34"'

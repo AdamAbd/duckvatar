@@ -1,22 +1,29 @@
 # duckvatar
 
 Duck avatars in two styles: outlined paper stickers and soft 3D illustrations.
-Each duck is a small JSON definition rendered to SVG. The six agent states are idle, thinking,
-working, waiting, blocked, and done.
+Each duck is a small JSON definition rendered to SVG. The six agent states are `idle`, `thinking`,
+`working`, `waiting`, `blocked`, and `done`.
 
-The style is still being explored, so the definition format will change.
+## Variations
+
+- **4 bodies:** `white`, `mallard`, `yellow`, `brown`
+- **8 hats** (+ `none`): `beanie`, `bucket`, `deerstalker`, `fedora`, `beret`, `cap`, `crown`, `chef`
+- **8 outfits** (+ `none`): `scarf`, `sweater`, `trench`, `hoodie`, `bowtie`, `vest`, `overalls`, `cape`
+- **8 props** (+ `none`): `glasses`, `sunglasses`, `monocle`, `headphones`, `magnifier`, `coffee`, `rubberduck`, `bread`
+- **Curated palettes:** `PALETTE`, `COLOR_PALETTES`, `HAT_COLORS`, `OUTFIT_COLORS`, `PROP_COLORS`
+- **Deterministic generator:** `duckFromSeed(seed, overrides?)`
 
 ## Layout
 
-- `packages/core`: the `duckvatar` package. Parts, palette and the SVG renderer.
-- `apps/website`: a playground for trying parts and colours.
+- `packages/core`: the `duckvatar` package. Parts, palettes, seed generator, and the SVG/DOM renderer.
+- `apps/website`: a playground for trying parts, seeds, palettes, and agent states.
 
 ## Usage
 
 ```ts
-import { renderDuckSvg } from "duckvatar";
+import { duckFromSeed, renderDuckSvg } from "duckvatar";
 
-const definition = { body: "mallard", hat: "beanie", outfit: "scarf" } as const;
+const definition = duckFromSeed("agent-42");
 const svg = renderDuckSvg(definition, { size: 160, style: "soft", state: "thinking" });
 ```
 

@@ -17,6 +17,7 @@ export const pivots = {
   "brows-working": [127, 87],
   "brows-blocked": [127, 85],
   sweat: [44, 110],
+  "prop-hand": [134, 182],
   laptop: [148, 184],
   question: [177, 39],
   drowsy: [182, 30],
@@ -95,6 +96,7 @@ const poses: Record<DuckState, Pose> = {
     "gaze-near": { x: 2.2, y: 2.2 },
     "gaze-far": { x: 1.7, y: 1.8 },
     "brows-working": open,
+    "prop-hand": hidden,
     laptop: { x: -3, opacity: 1 },
   },
   waiting: {
