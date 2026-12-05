@@ -1,11 +1,13 @@
 {
   "name": "duckvatar-monorepo",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "ready": "vp check && vp run -r test && vp run -r build",
     "dev": "vp run website#dev",
+    "deploy": "vp run website#deploy",
+    "pack:check": "pnpm --filter duckvatar pack --dry-run",
     "prepare": "vp config"
   },
   "devDependencies": {

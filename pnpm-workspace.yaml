@@ -7,10 +7,16 @@ catalogMode: prefer
 
 catalog:
   "@types/node": ^26.6.5
+  "@types/react": ^19.3.3
+  "@types/react-dom": ^19.3.0
+  cf: 1.0.0-rc.7
   happy-dom: ^21.0.4
+  react: ^19.3.1
+  react-dom: ^19.3.1
   typescript: ^7.0.2
   vite: npm:@voidzero-dev/vite-plus-core@8.4.0
   vite-plus: 1.9.0
+  wrangler: ^4.171.0
 overrides:
   vite@*: "catalog:"
 minimumReleaseAgeExclude:
@@ -24,3 +30,6 @@ minimumReleaseAgeExclude:
   - "@voidzero-dev/vite-plus-win32-arm64-msvc@1.9.0"
   - "@voidzero-dev/vite-plus-win32-x64-msvc@1.9.0"
   - vite-plus@1.9.0
+allowBuilds:
+  esbuild: true
+  workerd: true

@@ -75,6 +75,19 @@ if (result.ok) {
   console.error(result.errors);
 }`;
 
+const REACT_CODE = `import { Duckvatar } from "duckvatar/react";
+
+export function AgentAvatar({ state }) {
+  return (
+    <Duckvatar
+      seed="agent-42"
+      state={state}
+      variant="sticker"
+      size={72}
+    />
+  );
+}`;
+
 export function mountDocsView(container: HTMLElement): () => void {
   const mounted: Array<MountedDuck> = [];
   let demoState: DuckState = "idle";
@@ -88,6 +101,7 @@ export function mountDocsView(container: HTMLElement): () => void {
         <a href="#doc-install">Installation</a>
         <a href="#doc-static">Static SVG</a>
         <a href="#doc-dom">Live DOM Mount</a>
+        <a href="#doc-react">React Component</a>
         <a href="#doc-seed">Seeds &amp; Palettes</a>
         <a href="#doc-validate">JSON Validation</a>
         <a href="#doc-catalog">Parts Reference</a>
@@ -147,6 +161,12 @@ export function mountDocsView(container: HTMLElement): () => void {
             </div>
           </div>
         </div>
+      </section>
+
+      <section id="doc-react" class="panel doc-section">
+        <h2>React Component — <code>duckvatar/react</code></h2>
+        <p>Thin wrapper around <code>mountDuck</code> with optional <code>react &gt;= 18</code> peer dependency. Accepts either <code>seed</code> or <code>definition</code> (or both, treating <code>definition</code> fields as overrides) and smoothly transitions states without remounting the SVG.</p>
+        ${codeBlock(REACT_CODE, "tsx")}
       </section>
 
       <section id="doc-seed" class="panel doc-section">

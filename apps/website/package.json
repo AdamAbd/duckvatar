@@ -1,19 +1,23 @@
 {
   "name": "website",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vp dev",
     "build": "tsc && vp build",
-    "preview": "vp preview"
+    "preview": "vp preview",
+    "preview:cf": "vp run build && cf-wrangler dev",
+    "deploy": "vp run build && cf-wrangler build && cf deploy --prebuilt"
   },
   "dependencies": {
     "duckvatar": "workspace:*"
   },
   "devDependencies": {
+    "cf": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:",
-    "vite-plus": "catalog:"
+    "vite-plus": "catalog:",
+    "wrangler": "catalog:"
   }
 }

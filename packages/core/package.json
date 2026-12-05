@@ -1,15 +1,30 @@
 {
   "name": "duckvatar",
-  "version": "0.0.0",
-  "description": "Duck avatars in a paper-sticker style, with agent states.",
+  "version": "0.1.0",
+  "description": "Duck Detective–style animated SVG avatars with six agent states, paper sticker & soft 3D styles, and deterministic seeding.",
+  "keywords": [
+    "agent",
+    "ai-agent",
+    "animation",
+    "avatar",
+    "duck",
+    "react",
+    "seed",
+    "sticker",
+    "svg"
+  ],
   "license": "MIT",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./dist/index.mjs",
     "./dom": "./dist/dom.mjs",
+    "./react": "./dist/react.mjs",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -24,8 +39,23 @@
   },
   "devDependencies": {
     "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
     "happy-dom": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

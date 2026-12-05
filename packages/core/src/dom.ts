@@ -153,7 +153,7 @@ export function mountDuck(element: Element, options: MountOptions): MountedDuck 
       reduced = options.reducedMotion ?? preference?.matches ?? false;
 
       if (
-        patch.definition !== undefined ||
+        (patch.definition !== undefined && patch.definition !== previous.definition) ||
         previous.style !== options.style ||
         previous.size !== options.size
       ) {
