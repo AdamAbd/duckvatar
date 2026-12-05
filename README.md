@@ -15,8 +15,9 @@ Each duck is a small JSON definition rendered to SVG. The six agent states are `
 
 ## Layout
 
-- `packages/core`: the `duckvatar` package. Parts, palettes, seed generator, and the SVG/DOM renderer.
-- `apps/website`: a playground for trying parts, seeds, palettes, and agent states.
+- `packages/core`: the `duckvatar` package. Parts, palettes, seed generator, JSON validator, and the SVG/DOM renderer.
+- `apps/website`: interactive Studio Editor (visual pickers, 6-state preview, SVG/PNG/JSON export & share links), Gallery, and Docs.
+- `gallery/ducks.json`: curated starter duck definitions validated against `validateDuck`.
 
 ## Usage
 

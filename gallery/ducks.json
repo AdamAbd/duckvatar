@@ -1,0 +1,170 @@
+[
+  {
+    "id": "inspector-quack",
+    "name": "Inspector Quack",
+    "role": "Lead Sleuth",
+    "definition": {
+      "body": "white",
+      "hat": "deerstalker",
+      "outfit": "trench",
+      "prop": "magnifier",
+      "hatColor": "#8a684f",
+      "outfitColor": "#b89068",
+      "propColor": "#e0a943"
+    }
+  },
+  {
+    "id": "chef-brioche",
+    "name": "Chef Brioche",
+    "role": "Bread Connoisseur",
+    "definition": {
+      "body": "white",
+      "hat": "chef",
+      "outfit": "bowtie",
+      "prop": "bread",
+      "hatColor": "#d9534f",
+      "outfitColor": "#4f7fbf",
+      "propColor": "#e0a943"
+    }
+  },
+  {
+    "id": "agent-mallard",
+    "name": "Agent Mallard",
+    "role": "Field Ops",
+    "definition": {
+      "body": "mallard",
+      "hat": "bucket",
+      "outfit": "vest",
+      "prop": "coffee",
+      "hatColor": "#e9b44c",
+      "outfitColor": "#8a684f",
+      "propColor": "#d9534f"
+    }
+  },
+  {
+    "id": "dj-duckling",
+    "name": "DJ Duckling",
+    "role": "Lo-fi Coder",
+    "definition": {
+      "body": "yellow",
+      "hat": "none",
+      "outfit": "hoodie",
+      "prop": "headphones",
+      "hatColor": "#d9534f",
+      "outfitColor": "#4f9b96",
+      "propColor": "#d9534f"
+    }
+  },
+  {
+    "id": "noir-drake",
+    "name": "Noir Drake",
+    "role": "Midnight Gumshoe",
+    "definition": {
+      "body": "brown",
+      "hat": "fedora",
+      "outfit": "scarf",
+      "prop": "monocle",
+      "hatColor": "#535866",
+      "outfitColor": "#d9534f",
+      "propColor": "#e0a943"
+    }
+  },
+  {
+    "id": "baron-beak",
+    "name": "Baron Beak",
+    "role": "Royal Debugger",
+    "definition": {
+      "body": "yellow",
+      "hat": "crown",
+      "outfit": "cape",
+      "prop": "rubberduck",
+      "hatColor": "#e9b44c",
+      "outfitColor": "#8c5777",
+      "propColor": "#4f7fbf"
+    }
+  },
+  {
+    "id": "professor-plume",
+    "name": "Professor Plume",
+    "role": "Research Agent",
+    "definition": {
+      "body": "brown",
+      "hat": "beret",
+      "outfit": "sweater",
+      "prop": "glasses",
+      "hatColor": "#7d6bb3",
+      "outfitColor": "#3d7463",
+      "propColor": "#535866"
+    }
+  },
+  {
+    "id": "cozy-waddles",
+    "name": "Cozy Waddles",
+    "role": "Winter Watcher",
+    "definition": {
+      "body": "white",
+      "hat": "beanie",
+      "outfit": "scarf",
+      "prop": "coffee",
+      "hatColor": "#d9534f",
+      "outfitColor": "#4f7fbf",
+      "propColor": "#c9603f"
+    }
+  },
+  {
+    "id": "sunny-scout",
+    "name": "Sunny Scout",
+    "role": "CI Runner",
+    "definition": {
+      "body": "yellow",
+      "hat": "cap",
+      "outfit": "overalls",
+      "prop": "sunglasses",
+      "hatColor": "#4f7fbf",
+      "outfitColor": "#c9603f",
+      "propColor": "#535866"
+    }
+  },
+  {
+    "id": "marsh-coder",
+    "name": "Marsh Coder",
+    "role": "Pair Programmer",
+    "definition": {
+      "body": "mallard",
+      "hat": "beanie",
+      "outfit": "hoodie",
+      "prop": "rubberduck",
+      "hatColor": "#c9603f",
+      "outfitColor": "#3d5a84",
+      "propColor": "#e9b44c"
+    }
+  },
+  {
+    "id": "velvet-sleuth",
+    "name": "Velvet Sleuth",
+    "role": "Review Specialist",
+    "definition": {
+      "body": "white",
+      "hat": "beret",
+      "outfit": "cape",
+      "prop": "glasses",
+      "hatColor": "#8c5777",
+      "outfitColor": "#d9778b",
+      "propColor": "#535866"
+    }
+  },
+  {
+    "id": "cocoa-baker",
+    "name": "Cocoa Baker",
+    "role": "Build Engineer",
+    "definition": {
+      "body": "brown",
+      "hat": "cap",
+      "outfit": "overalls",
+      "prop": "bread",
+      "hatColor": "#4d9078",
+      "outfitColor": "#5e6a82",
+      "propColor": "#e0a943"
+    }
+  }
+]
