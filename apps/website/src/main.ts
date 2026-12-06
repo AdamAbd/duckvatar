@@ -70,12 +70,15 @@ app.innerHTML = `
       <a href="#/editor" data-route="editor">Editor</a>
       <a href="#/gallery" data-route="gallery">Gallery</a>
       <a href="#/docs" data-route="docs">Docs</a>
-      <a href="https://github.com/AdamAbd/duckvatar">GitHub</a>
     </nav>
   </header>
   <main id="view"></main>
   <footer class="site-footer">
     <span>duckvatar — zero-dependency SVG avatars in paper sticker &amp; soft 3D styles</span>
+    <nav class="site-footer-links" aria-label="Project links">
+      <a href="https://github.com/AdamAbd/duckvatar">GitHub</a>
+      <a href="https://www.npmjs.com/package/duckvatar">npm</a>
+    </nav>
   </footer>
 </div>`;
 

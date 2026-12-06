@@ -3,6 +3,14 @@
 Duck Detective–style animated SVG avatars in two styles: **outlined paper stickers** (`sticker`) and **soft 3D illustrations** (`soft`).
 Each duck is a small JSON definition rendered to SVG, with six agent states: `idle`, `thinking`, `working`, `waiting`, `blocked`, and `done`.
 
+## Install
+
+```sh
+npm install duckvatar
+```
+
+[View duckvatar on npm](https://www.npmjs.com/package/duckvatar)
+
 ## Variations
 
 - **4 bodies:** `white`, `mallard`, `yellow`, `brown`
