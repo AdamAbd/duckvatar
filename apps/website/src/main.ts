@@ -70,6 +70,7 @@ app.innerHTML = `
       <a href="#/editor" data-route="editor">Editor</a>
       <a href="#/gallery" data-route="gallery">Gallery</a>
       <a href="#/docs" data-route="docs">Docs</a>
+      <a href="https://github.com/AdamAbd/duckvatar">GitHub</a>
     </nav>
   </header>
   <main id="view"></main>
@@ -104,7 +105,7 @@ function renderRoute(): void {
     }
   }
 
-  for (const link of app.querySelectorAll<HTMLAnchorElement>(".site-nav a")) {
+  for (const link of app.querySelectorAll<HTMLAnchorElement>(".site-nav a[data-route]")) {
     link.setAttribute("aria-current", link.dataset.route === route ? "page" : "false");
   }
 
