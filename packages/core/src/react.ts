@@ -1,9 +1,9 @@
-import { createElement, useEffect, useMemo, useRef, useState } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 import type { CSSProperties, ReactElement } from "react";
 import { mountDuck } from "./dom.ts";
 import type { MountedDuck } from "./dom.ts";
 import type { DuckStyle } from "./parts.ts";
-import { duckFromSeed } from "./seed.ts";
+import { useResolvedDuckDefinition } from "./resolve.ts";
 import type { DuckDefinition, DuckState } from "./types.ts";
 
 export interface DuckvatarProps {
@@ -25,13 +25,6 @@ export interface DuckvatarProps {
   style?: CSSProperties;
 }
 
-const DEFAULT_DUCK: DuckDefinition = {
-  body: "white",
-  hat: "none",
-  outfit: "none",
-  prop: "none",
-};
-
 /** React wrapper around `mountDuck` that transitions smoothly across state changes. */
 export function Duckvatar(props: DuckvatarProps): ReactElement {
   const {
@@ -47,62 +40,7 @@ export function Duckvatar(props: DuckvatarProps): ReactElement {
 
   const [host, setHost] = useState<HTMLSpanElement | null>(null);
   const mountedRef = useRef<MountedDuck | null>(null);
-
-  // Memoize by individual fields so inline object literals do not trigger unnecessary redraws.
-  const body = definition?.body;
-  const hat = definition?.hat;
-  const outfit = definition?.outfit;
-  const prop = definition?.prop;
-  const hatColor = definition?.hatColor;
-  const outfitColor = definition?.outfitColor;
-  const propColor = definition?.propColor;
-
-  const resolvedDefinition = useMemo<DuckDefinition>(() => {
-    if (seed !== undefined) {
-      const overrides: Partial<DuckDefinition> = {};
-      if (body !== undefined) {
-        overrides.body = body;
-      }
-      if (hat !== undefined) {
-        overrides.hat = hat;
-      }
-      if (outfit !== undefined) {
-        overrides.outfit = outfit;
-      }
-      if (prop !== undefined) {
-        overrides.prop = prop;
-      }
-      if (hatColor !== undefined) {
-        overrides.hatColor = hatColor;
-      }
-      if (outfitColor !== undefined) {
-        overrides.outfitColor = outfitColor;
-      }
-      if (propColor !== undefined) {
-        overrides.propColor = propColor;
-      }
-      return duckFromSeed(seed, overrides);
-    }
-
-    if (body !== undefined && hat !== undefined && outfit !== undefined) {
-      const next: DuckDefinition = { body, hat, outfit };
-      if (prop !== undefined) {
-        next.prop = prop;
-      }
-      if (hatColor !== undefined) {
-        next.hatColor = hatColor;
-      }
-      if (outfitColor !== undefined) {
-        next.outfitColor = outfitColor;
-      }
-      if (propColor !== undefined) {
-        next.propColor = propColor;
-      }
-      return next;
-    }
-
-    return DEFAULT_DUCK;
-  }, [seed, body, hat, outfit, prop, hatColor, outfitColor, propColor]);
+  const resolvedDefinition = useResolvedDuckDefinition(definition, seed);
 
   useEffect(() => {
     if (!host) {

@@ -9,6 +9,7 @@
     "avatar",
     "duck",
     "react",
+    "react-native",
     "seed",
     "sticker",
     "svg"
@@ -25,6 +26,7 @@
     ".": "./dist/index.mjs",
     "./dom": "./dist/dom.mjs",
     "./react": "./dist/react.mjs",
+    "./react-native": "./dist/react-native.mjs",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -48,10 +50,18 @@
     "vite-plus": "catalog:"
   },
   "peerDependencies": {
-    "react": ">=18"
+    "react": ">=18",
+    "react-native": ">=0.72",
+    "react-native-svg": ">=13"
   },
   "peerDependenciesMeta": {
     "react": {
+      "optional": true
+    },
+    "react-native": {
+      "optional": true
+    },
+    "react-native-svg": {
       "optional": true
     }
   },

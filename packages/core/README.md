@@ -59,6 +59,22 @@ export function AgentBadge({
 }
 ```
 
+## React Native Component
+
+Requires `react >= 18`, `react-native >= 0.72`, and `react-native-svg >= 13` (optional peer dependencies):
+
+```tsx
+import { Duckvatar } from "duckvatar/react-native";
+
+export function AgentBadge({
+  state,
+}: {
+  state: "idle" | "thinking" | "working" | "waiting" | "blocked" | "done";
+}) {
+  return <Duckvatar seed="agent-42" state={state} variant="sticker" size={72} />;
+}
+```
+
 ## JSON Validation
 
 ```ts
