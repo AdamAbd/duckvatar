@@ -1,0 +1,9 @@
+{
+  "install": "pnpm install --frozen-lockfile",
+  "terminals": [
+    {
+      "name": "Duckvatar Studio",
+      "command": "pnpm run dev"
+    }
+  ]
+}
