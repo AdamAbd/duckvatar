@@ -66,6 +66,22 @@ export function AgentStatus({
 }
 ```
 
+### React Native (`duckvatar/react-native`)
+
+Requires `react >= 18`, `react-native >= 0.72`, and `react-native-svg >= 13` (optional peer dependencies):
+
+```tsx
+import { Duckvatar } from "duckvatar/react-native";
+
+export function AgentStatus({
+  state,
+}: {
+  state: "idle" | "thinking" | "working" | "waiting" | "blocked" | "done";
+}) {
+  return <Duckvatar seed="agent-42" state={state} variant="sticker" size={72} />;
+}
+```
+
 ## Deploy Website to Cloudflare
 
 The Studio website is configured for **Cloudflare Workers with Static Assets** via [apps/website/cloudflare.config.ts](apps/website/cloudflare.config.ts) and [apps/website/wrangler.config.ts](apps/website/wrangler.config.ts).

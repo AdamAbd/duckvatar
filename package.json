@@ -11,13 +11,13 @@
     "prepare": "vp config"
   },
   "devDependencies": {
-    "@cloudflare/oxlint-config": "^0.2.0",
+    "@cloudflare/oxlint-config": "^0.4.0",
     "vite-plus": "catalog:"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.26.0",
+      "version": "12.30.1",
       "onFail": "download"
     }
   },
